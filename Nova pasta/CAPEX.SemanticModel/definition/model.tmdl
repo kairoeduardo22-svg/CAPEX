@@ -1,0 +1,65 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["BD_CCONTABIL","BD_CCUSTO","BD_CCUSTO_RESP","BD_CALEND_SAFRA","BD_UNIDADE","BD_CCUSTO_DESTINO","BD_RELACAO_CAPEX","BD_TAP_CAPEX","BD_ORC_CAPEX","BD_MOV_CAPEX","CMAA_VW_CADASTRO_ITENS","BD_RC_BAIXA","CMAA_PO_REALIZADO_CAPEX","CMAA_PO_BAIXA","BD_ORÇAMENTO_26","f_real","f_compromisso","f_orcado","d_cad_pep","BD_ENTRADA_NF","Tabela","Tabela (2)"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_4a6a3b0f-5b53-4163-aba6-166eef123706
+ref table BD_CCONTABIL
+ref table BD_CCUSTO
+ref table BD_CALEND_SAFRA
+ref table BD_UNIDADE
+ref table BD_CCUSTO_DESTINO
+ref table BD_RELACAO_CAPEX
+ref table BD_TAP_CAPEX
+ref table BD_ORC_CAPEX
+ref table BD_MOV_CAPEX
+ref table CMAA_PO_REALIZADO_CAPEX
+ref table CMAA_VW_CADASTRO_ITENS
+ref table BD_CALENDAR
+ref table BD_CALENDAR2
+ref table BD_AUX_RELACAO
+ref table BD_AUX_PROJETO
+ref table BD_RC_BAIXA
+ref table LocalDateTable_9e56606d-c465-4866-b2bd-84a6e000e807
+ref table LocalDateTable_8d9b20fe-3672-403b-8a42-e7a0c8f3a93e
+ref table CMAA_PO_BAIXA
+ref table LocalDateTable_0e9df51a-1fe7-4392-81d8-cf4f081a2258
+ref table LocalDateTable_5addda7d-0c6e-4655-8041-1ecfeb8d75aa
+ref table BD_CCUSTO_RESP
+ref table f_real
+ref table LocalDateTable_3c52dfb8-cbd4-474a-b38e-a3814263bf5f
+ref table LocalDateTable_6c3032a0-9b23-4a6e-b04a-1e1ae67c74a7
+ref table BD_ORÇAMENTO_26
+ref table f_compromisso
+ref table LocalDateTable_4f5f58f6-383c-4c1c-a885-d945342ab90e
+ref table f_orcado
+ref table LocalDateTable_1a2b279a-511e-4cad-981f-da1e87cc8d13
+ref table LocalDateTable_270a0606-cd20-4baa-9c42-52cd8d50ef6d
+ref table d_cad_pep
+ref table LocalDateTable_7b6099fd-4a6e-4d45-ab1b-886586315c0d
+ref table LocalDateTable_171e820f-4a6e-4096-86cf-c45f21747355
+ref table LocalDateTable_20bf81ba-7484-4ec4-9a93-1d88daef3540
+ref table LocalDateTable_20f955f3-f45f-4cb7-b632-a0ec0a0180ed
+ref table LocalDateTable_ff3fc306-591c-458c-828d-9aae38277314
+ref table LocalDateTable_839be21f-1e85-45a3-a36d-f857af071754
+ref table LocalDateTable_3a612db2-dd88-405c-8cf7-c8f5a36125f4
+ref table LocalDateTable_423e3fa9-4c5b-4238-a6ab-8d2bf14b1d4a
+ref table LocalDateTable_45c5941b-3815-401b-9a3f-94794a1f0a66
+ref table BD_ENTRADA_NF
+ref table Tabela
+ref table 'Tabela (2)'
+ref table 'Tabela 2'
+ref table LocalDateTable_10febac7-7bee-49f6-8c8a-177e4da17720
+
+ref cultureInfo pt-BR
+

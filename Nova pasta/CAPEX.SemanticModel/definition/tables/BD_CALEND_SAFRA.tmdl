@@ -1,0 +1,131 @@
+table BD_CALEND_SAFRA
+	lineageTag: b32a19e4-5981-49d5-a165-2a97bda5bd5c
+
+	column ANO
+		dataType: int64
+		formatString: 0
+		lineageTag: 02212c86-fca4-4e05-84bc-9fa014c8f4f3
+		summarizeBy: sum
+		sourceColumn: ANO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SAFRA
+		dataType: string
+		lineageTag: 83250914-b3f7-4ecb-9c31-ca53e691eab5
+		summarizeBy: none
+		sourceColumn: SAFRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 9415ba5c-55a8-4d28-807e-e4946fc03648
+		summarizeBy: sum
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: 92e966c9-d578-4a2d-8cb1-f1ec2a890a7a
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_MES
+		dataType: string
+		lineageTag: ac1edb24-40d2-4ac1-b78d-dc14d375fa33
+		summarizeBy: none
+		sourceColumn: DESC_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_PROPHIX
+		dataType: string
+		lineageTag: f53f798c-6413-4256-988d-e0c44f7424d7
+		summarizeBy: none
+		sourceColumn: MES_PROPHIX
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIAS_MES
+		dataType: string
+		lineageTag: 41860306-c793-43c7-8e06-775f32975d0c
+		summarizeBy: none
+		sourceColumn: DIAS_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_DATA
+		dataType: string
+		lineageTag: 872fd146-d5ce-4851-96d6-035c9cadd2fb
+		summarizeBy: none
+		sourceColumn: ID_DATA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO_SAFRA
+		dataType: string
+		lineageTag: b950fe5b-dc0d-45a5-b96c-215534a11522
+		summarizeBy: none
+		sourceColumn: PERIODO_SAFRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIAS_SAFRA
+		dataType: string
+		lineageTag: 63d02462-fc8c-4972-a926-12e7be83dfed
+		summarizeBy: none
+		sourceColumn: DIAS_SAFRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_ORC
+		dataType: string
+		lineageTag: 0b0135d0-295c-4ce7-a2ef-66d8f50b2806
+		summarizeBy: none
+		sourceColumn: MES_ORC
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_SAFRA = LOOKUPVALUE(BD_CALENDAR[ID_SAFRA],BD_CALEND_SAFRA[MES_PROPHIX],BD_CALEND_SAFRA[MES_PROPHIX])
+		formatString: 0
+		lineageTag: b42d31ea-50ae-4605-8091-bf663e64af6f
+		summarizeBy: sum
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_SAFRA_ATUAL = LOOKUPVALUE(BD_CALENDAR[ID_SAFRA_ATUAL],BD_CALEND_SAFRA[MES_PROPHIX],BD_CALEND_SAFRA[MES_PROPHIX])
+		formatString: 0
+		lineageTag: 455a3cd6-cbc5-41b5-a099-5004ed6a0d5e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SAFRA_ORC
+		dataType: string
+		lineageTag: 1cdf7a64-89b6-4518-b3dd-2da588e444b7
+		summarizeBy: none
+		sourceColumn: SAFRA_ORC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_CALEND_SAFRA-ae242332-3368-41c6-947a-cec3623f949f = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://valedotijuco-my.sharepoint.com/personal/relatorios_agricola_cmaa_ind_br/Documents/Drive%20Custos%20Agr%C3%ADcolas/Custos%20e%20Or%C3%A7amentos/9999%20-%20Power%20BI%20(Farlen)/BD_PARAMETROS/BD_PARAMETROS.xlsx"), null, true),
+				    BD_CALEND_SAFRA_Table = Fonte{[Item="BD_CALEND_SAFRA",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(BD_CALEND_SAFRA_Table,{{"MES", Int64.Type}, {"ANO", Int64.Type}, {"PERIODO", type text}, {"SAFRA", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

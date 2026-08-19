@@ -1,0 +1,295 @@
+table d_cad_pep
+	lineageTag: 076ac56c-4e89-42e8-9902-099613e8068a
+
+	column MANDT
+		dataType: string
+		lineageTag: 5e554c09-9a93-4eae-8183-5f6d432995cd
+		summarizeBy: none
+		sourceColumn: MANDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMPRESA
+		dataType: string
+		lineageTag: d216f23a-431a-4369-86ba-4bcd6038d62b
+		summarizeBy: none
+		sourceColumn: EMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERFIL_PROJ
+		dataType: string
+		lineageTag: 22d0cbfc-7c2e-43a4-bdfd-6c5378bdce8d
+		summarizeBy: none
+		sourceColumn: PERFIL_PROJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROJ_STATUS
+		dataType: string
+		lineageTag: ba12c048-3df1-4266-b7c9-de1913cd5bbe
+		summarizeBy: none
+		sourceColumn: PROJ_STATUS
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_PROJETO
+		dataType: string
+		lineageTag: 2926abba-6b70-4973-8228-46cac9760917
+		summarizeBy: none
+		sourceColumn: TIPO_PROJETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASSE_OBJ
+		dataType: string
+		lineageTag: bbac45ef-2207-4aa2-b00f-5110a6a1a6ed
+		summarizeBy: none
+		sourceColumn: CLASSE_OBJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PEP
+		dataType: string
+		lineageTag: 6bd20f72-fc54-4c69-8fa6-5344f9f73dcc
+		summarizeBy: none
+		sourceColumn: COD_PEP
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBJNR
+		dataType: string
+		lineageTag: bbb8c8dc-f853-47d1-8f1f-6c7cad252dca
+		summarizeBy: none
+		sourceColumn: OBJNR
+
+		annotation SummarizationSetBy = Automatic
+
+	column N_SEQ_CORRESP
+		dataType: string
+		lineageTag: bbdd2f8d-22ba-4e9b-8606-41c4efbc14aa
+		summarizeBy: none
+		sourceColumn: N_SEQ_CORRESP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_PEP
+		dataType: string
+		lineageTag: f62707d1-6b48-4568-9134-6f7d47bda1e2
+		summarizeBy: none
+		sourceColumn: DESC_PEP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_BREVE
+		dataType: string
+		lineageTag: 26ecd43d-c916-445a-971c-2bb25947b43f
+		summarizeBy: none
+		sourceColumn: DESC_BREVE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_CRIACAO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5d5bb3b6-c2b5-410f-8529-503927e89058
+		summarizeBy: none
+		sourceColumn: DT_CRIACAO
+
+		variation Variation
+			isDefault
+			relationship: 037f2dcb-050d-4497-bde5-cc61b0022aa0
+			defaultHierarchy: LocalDateTable_7b6099fd-4a6e-4d45-ab1b-886586315c0d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DT_BS_INIC
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 80f21bc0-184a-4883-93ad-1cf42a1d7cdf
+		summarizeBy: none
+		sourceColumn: DT_BS_INIC
+
+		variation Variation
+			isDefault
+			relationship: 8cf4e98f-b3c8-4de8-a85b-3f2d2d7fe0e4
+			defaultHierarchy: LocalDateTable_171e820f-4a6e-4096-86cf-c45f21747355.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DT_BS_FIM
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9ebfec4e-f6db-4eda-8960-a3789b5ad920
+		summarizeBy: none
+		sourceColumn: DT_BS_FIM
+
+		variation Variation
+			isDefault
+			relationship: 08ea2884-a65e-4f32-9ec5-14de41204b51
+			defaultHierarchy: LocalDateTable_20bf81ba-7484-4ec4-9a93-1d88daef3540.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DT_PREV_INIC
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b5118c77-2de0-4a23-aedb-61d76c4ec544
+		summarizeBy: none
+		sourceColumn: DT_PREV_INIC
+
+		variation Variation
+			isDefault
+			relationship: 7b17eaac-5f4a-4aec-95d2-aa7ee6e17fd1
+			defaultHierarchy: LocalDateTable_20f955f3-f45f-4cb7-b632-a0ec0a0180ed.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DT_PREV_FIM
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b3118d8a-b2ab-47f9-afe8-ffb16e79d5b2
+		summarizeBy: none
+		sourceColumn: DT_PREV_FIM
+
+		variation Variation
+			isDefault
+			relationship: c9731cc5-0a10-4032-a55b-361e9fb5c635
+			defaultHierarchy: LocalDateTable_ff3fc306-591c-458c-828d-9aae38277314.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RESPONSAVEL
+		dataType: string
+		lineageTag: b1a7a949-ae41-4205-b8d1-bad971e919e7
+		summarizeBy: none
+		sourceColumn: RESPONSAVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_SOLICITANTE
+		dataType: string
+		lineageTag: 027feeeb-7959-419f-8472-ffa5e25400b0
+		summarizeBy: none
+		sourceColumn: NUM_SOLICITANTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column REQUERENTE
+		dataType: string
+		lineageTag: aeff38e4-05f5-4a34-ba98-6ada3aa06862
+		summarizeBy: none
+		sourceColumn: REQUERENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column NIVEL_HIERAR
+		dataType: string
+		lineageTag: d9b91e61-c2f1-41d2-9c75-510e5234b54e
+		summarizeBy: none
+		sourceColumn: NIVEL_HIERAR
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CDC_SOLIC
+		dataType: string
+		lineageTag: 58e8aa86-90ea-467c-8f9a-ad11882d8669
+		summarizeBy: none
+		sourceColumn: CDC_SOLIC
+
+		annotation SummarizationSetBy = Automatic
+
+	column CDC_RESP
+		dataType: string
+		lineageTag: 920546f5-4d25-481e-ae54-05bc73b0b2fa
+		summarizeBy: none
+		sourceColumn: CDC_RESP
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIORIDADE
+		dataType: string
+		lineageTag: 5722ab06-b9ac-4fc2-81d8-d9c5f522f378
+		summarizeBy: none
+		sourceColumn: PRIORIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MOEDA_PEP
+		dataType: string
+		lineageTag: 0fbbfc51-59c9-468f-b2e5-5f2c96b50c57
+		summarizeBy: none
+		sourceColumn: MOEDA_PEP
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERFIL_INV
+		dataType: string
+		lineageTag: 109e2413-18e8-4eed-8dd1-ea1869bf6294
+		summarizeBy: none
+		sourceColumn: PERFIL_INV
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_ENC_TEC
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: baeda720-d8ba-4a77-8949-f67ee90e9cf7
+		summarizeBy: none
+		sourceColumn: DT_ENC_TEC
+
+		variation Variation
+			isDefault
+			relationship: e726f0d0-5694-4cb5-91ec-fd65185c56bb
+			defaultHierarchy: LocalDateTable_839be21f-1e85-45a3-a36d-f857af071754.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VL_ORCADO_WTGES
+		dataType: double
+		lineageTag: aea9cd4e-cd97-42ff-b671-ba967383139e
+		summarizeBy: sum
+		sourceColumn: VL_ORCADO_WTGES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORCADO_WTGEV
+		dataType: double
+		lineageTag: 7ba020d5-c68a-4d2b-92ac-bb26ef1313be
+		summarizeBy: sum
+		sourceColumn: VL_ORCADO_WTGEV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition d_cad_pep = m
+		mode: import
+		source =
+				let
+				    Fonte = Odbc.Query("driver={HDBODBC};servernode=49fe4043-e21f-41df-87e1-7d3311e88a42.hana.prod-br10.hanacloud.ondemand.com:443;dsn=INBOUND DATASPHEARE", "--cadastro de PEP#(lf)#(lf)select #(lf)    pep.mandt,#(lf)   CASE#(lf)#(tab)#(tab)pep.PBUKR #(lf)#(tab)    WHEN '1100' THEN 'UVT'#(lf)#(tab)#(tab)WHEN '1200' THEN 'UVP'#(lf)#(tab)#(tab)WHEN '1300' THEN 'UCP'#(lf)#(tab)#(tab)ELSE NULL#(lf)#(tab)END AS empresa,#(lf)    proj.profl perfil_proj,#(lf)    proj.proj_status,#(lf)    CASE pep.prart   WHEN'AG' THEN 'AGRÍCOLA'#(lf)#(tab)                 WHEN'IN' THEN 'INDÚSTRIA'#(lf)#(tab)                 WHEN'AD' THEN 'ADMINISTRATIVO'#(lf)#(tab)                 WHEN'CO' THEN 'COMERCIAL'#(lf)#(tab)                 WHEN'ES' THEN 'ENTRESSAFRA'#(lf)#(tab)                 WHEN'FC' THEN 'FORMAÇÃO CANAVIAL'#(lf)#(tab)                 WHEN'IT' THEN 'INTERCOMPANY'#(lf)#(tab)                 WHEN'SU' THEN 'SUSTENTABILIDADE'#(lf)#(tab)                 WHEN'TS' THEN 'TRATOS SOCA' ELSE NULL END AS tipo_projeto,#(lf)    pep.scope   classe_obj,#(lf)    ltrim(pep.pspnr, 0) cod_pep,#(lf)    pep.objnr           objnr,#(lf)    pep.psphi           n_seq_corresp,#(lf)    pep.posid           desc_pep,#(lf)    pep.post1           desc_breve,#(lf)    to_date(pep.erdat, 'YYYYMMDD') dt_criacao,#(lf)    to_date(ltrim(proj.plfaz,0), 'YYYYMMDD') dt_bs_inic,#(lf)    to_date(ltrim(proj.plsez,0), 'YYYYMMDD') dt_bs_fim,#(lf)    to_date(ltrim(proj.sprog,0), 'YYYYMMDD') dt_prev_inic,#(lf)    to_date(ltrim(proj.eprog,0), 'YYYYMMDD') dt_prev_fim,#(lf)    pep.verna              responsavel,#(lf)    pep.astnr               num_solicitante,#(lf)    pep.astna               requerente,#(lf)    pep.stufe               nivel_hierar,#(lf)    ltrim(pep.akstl, 0)     cdc_solic,#(lf)    ltrim(pep.fkstl, 0)     cdc_resp,   #(lf)    pep.pspri               prioridade,#(lf)    pep.pwpos               moeda_pep,#(lf)    pep.imprf               perfil_inv,#(lf)    to_date(ltrim(pep.tadat,0), 'YYYYMMDD') dt_enc_tec,#(lf)     ORC.""wtges"" vl_orcado_wtges,#(lf)    ORC.""wtgev"" vl_orcado_wtgev#(lf)  from INBOUND.GV_RT_proj proj#(lf)JOIN INBOUND.GV_RT_prps   pep#(lf)  ON proj.""PSPNR"" = pep.""PSPHI""#(lf) JOIN INBOUND.GV_LT_ZPS_DDL_ELEM_PEP ORC#(lf) #(tab)ON pep.pspnr = ORC.""pspnr"" #(lf)   WHERE  #(lf)   pep.pbukr IN  ('1100','1200','1300')")
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

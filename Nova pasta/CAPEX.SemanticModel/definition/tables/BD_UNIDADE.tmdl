@@ -1,0 +1,89 @@
+table BD_UNIDADE
+	lineageTag: 97a9378f-44c6-446d-b80d-2c9609ade553
+
+	column INSTANCIA
+		dataType: string
+		lineageTag: ab3ebd7e-1622-4d95-af27-54ab119579e2
+		summarizeBy: none
+		sourceColumn: INSTANCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE
+		dataType: string
+		lineageTag: 19caff61-26ff-4324-929b-edfe8f405429
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE_INT
+		dataType: string
+		lineageTag: c3d82afd-0766-4eee-a24c-bf47416ffbc5
+		summarizeBy: none
+		sourceColumn: UNIDADE_INT
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE_PIMS
+		dataType: string
+		lineageTag: cbc8e9f9-ffe6-45cf-bef5-cd88202b1ec8
+		summarizeBy: none
+		sourceColumn: UNIDADE_PIMS
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE_SISMA
+		dataType: string
+		lineageTag: 9e6faec1-6097-4f68-b3a9-d186e3581d38
+		summarizeBy: none
+		sourceColumn: UNIDADE_SISMA
+
+		annotation SummarizationSetBy = Automatic
+
+	column __PowerAppsId__
+		dataType: string
+		lineageTag: 637c5248-d526-42aa-aec7-0c7c1a7ff841
+		summarizeBy: none
+		sourceColumn: __PowerAppsId__
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE_COMPROMISSADO
+		dataType: string
+		lineageTag: b027d9dd-31ca-4e0e-9629-d8b77b4b2884
+		summarizeBy: none
+		sourceColumn: UNIDADE_COMPROMISSADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE_CMAA
+		dataType: string
+		lineageTag: d42e8823-65dc-43a8-8263-a09ae9518495
+		summarizeBy: none
+		sourceColumn: UNIDADE_CMAA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FILIAL_SAP
+		dataType: string
+		lineageTag: fa912473-1e44-435e-b0dd-84fa12f249a9
+		summarizeBy: none
+		sourceColumn: FILIAL_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_UNIDADE-2195e1a3-6a85-4107-bcf2-7655dd4cfaab = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://valedotijuco-my.sharepoint.com/personal/relatorios_agricola_cmaa_ind_br/Documents/Drive%20Custos%20Agr%C3%ADcolas/Custos%20e%20Or%C3%A7amentos/9999%20-%20Power%20BI%20(Farlen)/BD_PARAMETROS/BD_PARAMETROS.xlsx"), null, true),
+				    BD_UNIDADE_Table = Fonte{[Item="BD_UNIDADE",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(BD_UNIDADE_Table,{{"INSTANCIA", type text}, {"UNIDADE", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

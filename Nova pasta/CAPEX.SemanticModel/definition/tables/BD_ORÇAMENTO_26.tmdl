@@ -1,0 +1,287 @@
+table BD_ORÇAMENTO_26
+	lineageTag: 6c629dc1-8c2d-4ce1-915f-30066ccbc493
+
+	measure ORÇADO_25 = sum('BD_ORÇAMENTO_26'[VALOR])+sum(BD_MOV_CAPEX[VALOR_MOV])+0
+		formatString: #,0
+		lineageTag: 30ad142d-f9d2-4951-bd51-395b08e0bc09
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure % = DIVIDE([VL_DISPOSTO],[ORÇADO_25],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: af80d5b8-336e-4f6e-a8c4-b92e58f7dc02
+
+	measure META_PROJ = AVERAGE('BD_ORÇAMENTO_26'[PRAZO_DIA])
+		formatString: 0
+		lineageTag: cafba44f-48a6-469b-872d-58a8da97c323
+
+	measure REALIDADE_PROJ = AVERAGE('BD_ORÇAMENTO_26'[DIAS_ABERTO])+0
+		formatString: 0
+		lineageTag: 199c0c85-6581-4e1e-8b1b-b4bf09e806d8
+
+	measure ID_DIAS_ABERTO = [META_PROJ]-[REALIDADE_PROJ]
+		lineageTag: f99bbae0-c219-480b-be27-9ba166699784
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ID_DIAS_COMPROM = [META_PROJ]-[DIAS_COMPROMISSADO2]
+		lineageTag: 8990c0d2-b355-4e29-8dba-0837f6d1dbb6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PROJETOS_FORA_META = CALCULATE(COUNT('BD_ORÇAMENTO_26'[COD_CCONTABIL_PROJ]),FILTER('BD_ORÇAMENTO_26',[ID_DIAS_ABERTO]<0))+0
+		formatString: 0
+		lineageTag: eb325bf5-436a-4cf7-8e15-bb29d6f531a8
+
+	column TP_CAPEX
+		dataType: string
+		lineageTag: 2b7f39a0-beda-4bb9-bb9a-21574c62ab3b
+		summarizeBy: none
+		sourceColumn: TP_CAPEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CCUSTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 53254990-fadf-4c56-9636-f749d0f85a2d
+		summarizeBy: sum
+		sourceColumn: COD_CCUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_CAPEX
+		dataType: string
+		lineageTag: 5968bfc9-d426-4426-8dbb-04c27132b1c5
+		summarizeBy: none
+		sourceColumn: GP_CAPEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_PROPHIX
+		dataType: string
+		lineageTag: f2d74c20-9fc8-4c25-b50a-405cfc0d5c7c
+		summarizeBy: none
+		sourceColumn: ITEM_PROPHIX
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CAPEX
+		dataType: string
+		lineageTag: a0ab77dd-7992-4260-ae31-ba1238df6177
+		summarizeBy: none
+		sourceColumn: ITEM_CAPEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CCONTABIL_PROJ
+		dataType: string
+		lineageTag: 7e984026-4944-4bc9-b11c-d6cb4ee37a8f
+		summarizeBy: none
+		sourceColumn: COD_CCONTABIL_PROJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_CCONTABIL_PROJ
+		dataType: string
+		lineageTag: d31a48c0-daf1-496c-a162-7fa601042fe8
+		summarizeBy: none
+		sourceColumn: DESC_CCONTABIL_PROJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA
+		dataType: string
+		lineageTag: 05cebae3-f17b-4dfb-a4ef-4e42a5023d73
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD
+		dataType: int64
+		formatString: 0
+		lineageTag: 69311c16-8cc4-47be-8a01-fbcc7f82d8f7
+		summarizeBy: sum
+		sourceColumn: QTD
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: double
+		lineageTag: fe6cb663-cef6-4e48-88f2-1e13508c9074
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column STS_PROJETO
+		dataType: string
+		lineageTag: 36b1dd27-66f4-4f7a-86c3-e47e295083e2
+		summarizeBy: none
+		sourceColumn: STS_PROJETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column STS_ORC
+		dataType: string
+		lineageTag: 5471eeb7-e086-406c-92f2-651cb3a68ae3
+		summarizeBy: none
+		sourceColumn: STS_ORC
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONDICAO
+		dataType: string
+		lineageTag: a85cde38-53a0-4db2-a453-957acf1e504f
+		summarizeBy: none
+		sourceColumn: CONDICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SAFRA
+		dataType: string
+		lineageTag: 8410928f-5281-433f-8afc-5bd8a74693d6
+		summarizeBy: none
+		sourceColumn: SAFRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESPONSAVEL
+		dataType: string
+		lineageTag: 44bba972-02fd-4649-916f-a87ca5dd168b
+		summarizeBy: none
+		sourceColumn: RESPONSAVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_STS_ORC = IF('BD_ORÇAMENTO_26'[STS_ORC]="APROVADO",1,0)
+		formatString: 0
+		lineageTag: c5055415-e239-4734-a8f1-d32d7bc6b9ea
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE
+		dataType: string
+		lineageTag: 0f50b4c7-f81b-4d11-8d86-ec707df24745
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column __PowerAppsId__2
+		dataType: string
+		lineageTag: 3dbbb515-0eab-4e95-a3c1-71becd350702
+		summarizeBy: none
+		sourceColumn: __PowerAppsId__2
+
+		annotation SummarizationSetBy = Automatic
+
+	column CC_COMPL = IF('BD_ORÇAMENTO_26'[UNIDADE]="UVT",1101,IF('BD_ORÇAMENTO_26'[UNIDADE]="UVP",1201,IF('BD_ORÇAMENTO_26'[UNIDADE]="UCP",1301,0)))&'BD_ORÇAMENTO_26'[COD_CCUSTO]
+		dataType: string
+		lineageTag: a1b5c86c-e494-4ddc-9aab-abf74462e71a
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CENTRO DE CUSTO' = "("&'BD_ORÇAMENTO_26'[CC_COMPL]&") "&LOOKUPVALUE(BD_CCUSTO[DESC_CCUSTO],BD_CCUSTO[COD_CCUSTO],'BD_ORÇAMENTO_26'[CC_COMPL])
+		lineageTag: fc158c0b-53cf-44ed-97ff-a7105e0a95b9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCAT_CCONTABIL_PROJ = "("&'BD_ORÇAMENTO_26'[COD_CCONTABIL_PROJ]&") "&'BD_ORÇAMENTO_26'[DESC_CCONTABIL_PROJ]
+		lineageTag: b957787a-6cd2-48ef-97b5-1e01acb9affa
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE_MOV = 'BD_ORÇAMENTO_26'[ITEM_CAPEX]&"|"&'BD_ORÇAMENTO_26'[SAFRA]
+		lineageTag: 3f235580-be26-4f00-835d-6d00241f14e9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBJNR = LOOKUPVALUE(d_cad_pep[OBJNR],d_cad_pep[DESC_PEP],'BD_ORÇAMENTO_26'[COD_CCONTABIL_PROJ])
+		lineageTag: 97740aac-b880-4a0e-86fd-7e36662e3cbf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_UNIDADE = LOOKUPVALUE(BD_UNIDADE[UNIDADE_CMAA],BD_UNIDADE[UNIDADE],'BD_ORÇAMENTO_26'[UNIDADE])
+		lineageTag: f7501437-1860-473c-833c-dbd0264cfede
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_PEP = LOOKUPVALUE(d_cad_pep[DT_CRIACAO],d_cad_pep[DESC_PEP],'BD_ORÇAMENTO_26'[COD_CCONTABIL_PROJ])
+		formatString: Short Date
+		lineageTag: 6a3ebd16-1622-42f2-b73d-8810ee022fd2
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 6d237cf9-fc32-4b41-926c-903e96764b42
+			defaultHierarchy: LocalDateTable_45c5941b-3815-401b-9a3f-94794a1f0a66.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIAS_ABERTO = IF('BD_ORÇAMENTO_26'[CONDICAO] = BLANK(),0,IF('BD_ORÇAMENTO_26'[DATA_PEP]=BLANK(),0,NOW()-'BD_ORÇAMENTO_26'[DATA_PEP]))
+		dataType: double
+		formatString: 0
+		lineageTag: 0311e845-afea-4c74-923a-dec945103c75
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRAZO_DIA
+		dataType: double
+		formatString: 0
+		lineageTag: 509cc897-ac9e-42c8-8b7a-8ebeb402b47a
+		summarizeBy: sum
+		sourceColumn: PRAZO_DIA
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_ORC
+		dataType: string
+		lineageTag: 833ac12c-07e0-41d9-a9c5-96222f2f1868
+		summarizeBy: none
+		sourceColumn: TP_ORC
+
+		annotation SummarizationSetBy = Automatic
+
+	column CO-RESPONSAVEL
+		dataType: string
+		lineageTag: 8d875a18-3bb9-4bec-9252-81c720cbee9e
+		summarizeBy: none
+		sourceColumn: CO-RESPONSAVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_ORÇAMENTO_26 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://valedotijuco-my.sharepoint.com/personal/relatorios_agricola_cmaa_ind_br/Documents/Drive%20Custos%20Agr%C3%ADcolas/Custos%20e%20Or%C3%A7amentos/02.1%20Capex/Power%20Bi/BD_OR%C3%87AMENTO%202026.xlsx"), null, true),
+				    BD_ORÇAMENTO_Sheet = Fonte{[Item="BD_ORÇAMENTO",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(BD_ORÇAMENTO_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"UNIDADE", type text}, {"TP_CAPEX", type text}, {"COD_CCUSTO", Int64.Type}, {"GP_CAPEX", type text}, {"ITEM_PROPHIX", type text}, {"ITEM_CAPEX", type text}, {"COD_CCONTABIL_PROJ", type text}, {"DESC_CCONTABIL_PROJ", type text}, {"CATEGORIA", type text}, {"QTD", Int64.Type}, {"VALOR", type number}, {"STS_PROJETO", type text}, {"STS_ORC", type text}, {"CONDICAO", type text}, {"SAFRA", type text}, {"RESPONSAVEL", type text}, {"__PowerAppsId__2", type any}}),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Tipo Alterado",null,"ANDAMENTO",Replacer.ReplaceValue,{"STS_ORC"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído",null,"SAFRA",Replacer.ReplaceValue,{"TP_ORC"})
+				in
+				    #"Valor Substituído1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

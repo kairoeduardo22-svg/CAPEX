@@ -1,0 +1,339 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSectiond6f35e1d3731e9464275",
+  "displayName": "1.4 | Acomp. CAPEX (Gerencial)",
+  "displayOption": "ActualSize",
+  "height": 2050,
+  "width": 1360,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter1ced31f6eb24fb81e495",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BD_ORÇAMENTO_26"
+              }
+            },
+            "Property": "STS_PROJETO"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "b",
+              "Entity": "BD_ORÇAMENTO_26",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "b"
+                          }
+                        },
+                        "Property": "STS_PROJETO"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'ATIVO'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter21147e1ef660156285ea",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BD_UNIDADE"
+              }
+            },
+            "Property": "UNIDADE"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "b",
+              "Entity": "BD_UNIDADE",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "b"
+                            }
+                          },
+                          "Property": "UNIDADE"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter09136a15ec293d3ed95c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BD_ORÇAMENTO_26"
+              }
+            },
+            "Property": "GP_CAPEX"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "b",
+              "Entity": "BD_ORÇAMENTO_26",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "b"
+                              }
+                            },
+                            "Property": "GP_CAPEX"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'APOIO'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "Pod7",
+    "type": "Default",
+    "parameters": [],
+    "acceptsFilterContext": "None"
+  },
+  "objects": {
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "216L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "type": "Tooltip",
+  "visualInteractions": [
+    {
+      "source": "5c1fa643246dda5452e5",
+      "target": "6762a8bf098b79618066",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5c1fa643246dda5452e5",
+      "target": "a1063eed8c32e53c46d3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5c1fa643246dda5452e5",
+      "target": "cb13d42404adcc233bd0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "cb13d42404adcc233bd0",
+      "target": "5c1fa643246dda5452e5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cb13d42404adcc233bd0",
+      "target": "6762a8bf098b79618066",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cb13d42404adcc233bd0",
+      "target": "a1063eed8c32e53c46d3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6bc7cf6daf26880eb5fb",
+      "target": "971e02f161febc4c383b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "221386f7eb2d6f8b531f",
+      "target": "606c84b0516b2ed8d32e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "0785faaa061ecaeb2f4d",
+      "target": "e8b4036055602c202ec4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "221386f7eb2d6f8b531f",
+      "target": "5d246005a83c630950e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "221386f7eb2d6f8b531f",
+      "target": "6bc7cf6daf26880eb5fb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "221386f7eb2d6f8b531f",
+      "target": "e8b4036055602c202ec4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "221386f7eb2d6f8b531f",
+      "target": "0785faaa061ecaeb2f4d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0785faaa061ecaeb2f4d",
+      "target": "5d246005a83c630950e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6bc7cf6daf26880eb5fb",
+      "target": "221386f7eb2d6f8b531f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6bc7cf6daf26880eb5fb",
+      "target": "0785faaa061ecaeb2f4d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6bc7cf6daf26880eb5fb",
+      "target": "5d246005a83c630950e7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0785faaa061ecaeb2f4d",
+      "target": "6bc7cf6daf26880eb5fb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0785faaa061ecaeb2f4d",
+      "target": "221386f7eb2d6f8b531f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5d246005a83c630950e7",
+      "target": "0785faaa061ecaeb2f4d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5d246005a83c630950e7",
+      "target": "221386f7eb2d6f8b531f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5d246005a83c630950e7",
+      "target": "6bc7cf6daf26880eb5fb",
+      "type": "NoFilter"
+    }
+  ]
+}

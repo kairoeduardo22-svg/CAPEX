@@ -1,0 +1,383 @@
+table f_compromisso
+	lineageTag: a2bdfaa2-e333-421c-8794-decd733bbc5f
+
+	measure COMPROMISSADO_SAP = SUMX(VALUES('BD_ORÇAMENTO_26'[ITEM_CAPEX]),CALCULATE(SUM(f_compromisso[VL_TOT_MOEDAOBJ])))+0
+		formatString: #,0
+		lineageTag: 742a1352-1161-4c3a-af47-4514b3a6c372
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure DIAS_COMPROMISSADO2 = AVERAGEX('BD_ORÇAMENTO_26',[DIAS_COMPROMISSADO])+0
+		formatString: 0
+		lineageTag: ee635d88-136c-4a1f-afad-de488f991a0f
+
+	measure DIAS_COMPROMISSADO = CALCULATE(AVERAGE(f_compromisso[DIAS_COMPROMISSO]),FILTER(f_compromisso,f_compromisso[VL_TOT_MOEDAOBJ]<>0))
+		formatString: 0
+		lineageTag: 5906ad53-827e-494c-b7f3-938e0258f2cb
+
+	measure PEDIDOS_FORA_META = CALCULATE(COUNT(f_compromisso[NUM_DOCREF]),FILTER(f_compromisso,[ID_DIAS_COMPROM]<0),FILTER(f_compromisso,SUM(f_compromisso[VL_TOT_MOEDAOBJ])<>0))
+		formatString: 0
+		lineageTag: 897b1150-f859-47b0-b71f-a9725bd595ae
+
+	measure PEDIDOS_FORA_META2 = COUNTAX('BD_ORÇAMENTO_26',[PEDIDOS_FORA_META])+0
+		formatString: 0
+		lineageTag: c000046e-8195-4e92-b646-55822275918a
+
+	measure VL_DISPOSTO = f_real[REALIZADO_SAP]+f_compromisso[COMPROMISSADO_SAP]+0
+		formatString: #,0
+		lineageTag: dad23e4e-21f4-43e7-bb97-a60ea3138135
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column MANDT
+		dataType: string
+		lineageTag: 713ffd3f-1c8b-416e-b1c9-b6571043b883
+		summarizeBy: none
+		sourceColumn: MANDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIP_DOC
+		dataType: string
+		lineageTag: 64884a82-27ce-4b2e-898a-6a9b4de9504e
+		summarizeBy: none
+		sourceColumn: TIP_DOC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_DOCREF
+		dataType: string
+		lineageTag: 887117db-e0a6-428e-8fa4-97a5866a4c3f
+		summarizeBy: none
+		sourceColumn: NUM_DOCREF
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_ITEMDOCREF
+		dataType: string
+		lineageTag: a5611288-6998-4ed2-92d6-2a9750cc246e
+		summarizeBy: none
+		sourceColumn: NUM_ITEMDOCREF
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CLASSCONT
+		dataType: string
+		lineageTag: 5ccb4e62-992b-43ca-8b19-e036a88da136
+		summarizeBy: none
+		sourceColumn: NUM_CLASSCONT
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIP_DOCREF
+		dataType: string
+		lineageTag: c872afb9-f289-4950-b15e-f343636265d8
+		summarizeBy: none
+		sourceColumn: TIP_DOCREF
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CONTA_FORN
+		dataType: string
+		lineageTag: 29ffb017-0ea7-4892-95ed-a8846c95936d
+		summarizeBy: none
+		sourceColumn: NUM_CONTA_FORN
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEDGER
+		dataType: string
+		lineageTag: a9739ba3-73aa-4e1e-88bb-3d650ee50f6d
+		summarizeBy: none
+		sourceColumn: LEDGER
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBJNR
+		dataType: string
+		lineageTag: c80be862-3c26-4b48-bc8b-2687b1533553
+		summarizeBy: none
+		sourceColumn: OBJNR
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPER_REF
+		dataType: string
+		lineageTag: 6827fbb0-a3e3-4134-b342-aa84a5b7ace7
+		summarizeBy: none
+		sourceColumn: OPER_REF
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPER_CO
+		dataType: string
+		lineageTag: 5830059e-f11c-4003-967d-ab639ae0e7d8
+		summarizeBy: none
+		sourceColumn: OPER_CO
+
+		annotation SummarizationSetBy = Automatic
+
+	column EXERCICIO
+		dataType: string
+		lineageTag: 987ec614-d9aa-4c6f-ac38-b490f8992020
+		summarizeBy: none
+		sourceColumn: EXERCICIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEG_VALOR
+		dataType: string
+		lineageTag: 63a9c7ae-3983-4df4-9641-82d63c47d5dd
+		summarizeBy: none
+		sourceColumn: CATEG_VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column VERSAO
+		dataType: string
+		lineageTag: 1e06a296-fb6c-453a-a2a4-ff3895c7244c
+		summarizeBy: none
+		sourceColumn: VERSAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASSE_CTO
+		dataType: string
+		lineageTag: a97e6059-8f44-47ed-bf2e-64b905deedc8
+		summarizeBy: none
+		sourceColumn: CLASSE_CTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MOEDA
+		dataType: string
+		lineageTag: d608523e-4f89-46fa-9af8-f01f8b9f123c
+		summarizeBy: none
+		sourceColumn: MOEDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column USUARIO
+		dataType: string
+		lineageTag: ebd1156b-211b-4c2f-ac22-ea2ebdcc9a1a
+		summarizeBy: none
+		sourceColumn: USUARIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_DOC
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4273dbae-8ce5-4011-8f43-289beceaca40
+		summarizeBy: none
+		sourceColumn: DT_DOC
+
+		variation Variation
+			isDefault
+			relationship: ae36a75c-235a-45ec-a409-b25a6bbe3dec
+			defaultHierarchy: LocalDateTable_4f5f58f6-383c-4c1c-a885-d945342ab90e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DT_DEBPREV
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 08e9bf1e-e739-4f6b-a92b-4aa93a96d3a7
+		summarizeBy: none
+		sourceColumn: DT_DEBPREV
+
+		variation Variation
+			isDefault
+			relationship: 8c95dbf7-05a8-4fe1-8195-2cff691aecb2
+			defaultHierarchy: LocalDateTable_423e3fa9-4c5b-4238-a6ab-8d2bf14b1d4a.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PERIODO
+		dataType: string
+		lineageTag: 18d14163-3d7e-469a-a924-1d2a8ba79b6e
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMPRESA
+		dataType: string
+		lineageTag: ad8697f3-1abf-4943-868b-39dc7e7cbc28
+		summarizeBy: none
+		sourceColumn: EMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_ITEM
+		dataType: string
+		lineageTag: fd267c4d-75d8-4e62-b213-94520e14ac6d
+		summarizeBy: none
+		sourceColumn: COD_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCR_ITEM
+		dataType: string
+		lineageTag: 41704d5d-2ef4-44bc-94ef-192c4e78ab80
+		summarizeBy: none
+		sourceColumn: DESCR_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUPO_MERCADORIA
+		dataType: string
+		lineageTag: e7d36863-8108-4481-a55f-f9174b653fcf
+		summarizeBy: none
+		sourceColumn: GRUPO_MERCADORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_PLANEJ
+		dataType: double
+		lineageTag: 1cc08cee-92cd-49ae-b27b-a35bf94d0986
+		summarizeBy: sum
+		sourceColumn: QTD_PLANEJ
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UN_MED
+		dataType: string
+		lineageTag: 92a1136e-f7e4-4a5a-98a3-16b71e10cba2
+		summarizeBy: none
+		sourceColumn: UN_MED
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD_TOTAL
+		dataType: double
+		lineageTag: 51a0fb52-e6c2-472a-b87a-2966e518d4c4
+		summarizeBy: sum
+		sourceColumn: QTD_TOTAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QTD_TOT_ENTRADA
+		dataType: double
+		lineageTag: 6346e9b4-f47d-4174-ab2e-36da2eb3fe01
+		summarizeBy: sum
+		sourceColumn: QTD_TOT_ENTRADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UN_MED_LANC
+		dataType: string
+		lineageTag: bdb75cd4-6b24-4838-9d84-fddfab3f75fa
+		summarizeBy: none
+		sourceColumn: UN_MED_LANC
+
+		annotation SummarizationSetBy = Automatic
+
+	column VL_TOT_MOEDAINT
+		dataType: double
+		lineageTag: c3fc200e-f94b-46dd-b1bb-80aa4f0ff9b4
+		summarizeBy: sum
+		sourceColumn: VL_TOT_MOEDAINT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_TOT_MOEDATRANSAC
+		dataType: double
+		lineageTag: f1cfb30e-47b4-4f00-9d26-59e3e8d48948
+		summarizeBy: sum
+		sourceColumn: VL_TOT_MOEDATRANSAC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_TOT_MOEDAOBJ
+		dataType: double
+		formatString: #,0
+		lineageTag: 7b33fe79-e07c-4c68-beba-c2beee6d1808
+		summarizeBy: sum
+		sourceColumn: VL_TOT_MOEDAOBJ
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column COD_ELIM_DOC
+		dataType: string
+		lineageTag: 6e790b4a-c71f-459e-9a05-f8840a99c846
+		summarizeBy: none
+		sourceColumn: COD_ELIM_DOC
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_REF_LIQ
+		dataType: string
+		lineageTag: 60a5f624-5daa-4e26-9979-323ce39dbc21
+		summarizeBy: none
+		sourceColumn: DT_REF_LIQ
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNITÁRIO = DIVIDE(f_compromisso[VL_TOT_MOEDAOBJ],f_compromisso[QTD_TOTAL],0)
+		formatString: #,0
+		lineageTag: 854b4c52-5c26-4187-a4ed-bfd8410cae9d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column PEDIDO = IF(LEFT(f_compromisso[NUM_DOCREF],2)="45",f_compromisso[NUM_DOCREF],BLANK())
+		lineageTag: f6055cdb-c99a-4eb1-b44e-3b26aebe24f9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column REQUISIÇÃO = IF(LEFT(f_compromisso[NUM_DOCREF],2)="01",RIGHT(f_compromisso[NUM_DOCREF],9),BLANK())
+		lineageTag: 64ee45ff-c458-47c5-8d27-5c44fc3fd9d0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIAS_COMPROMISSO = NOW()-f_compromisso[DT_DOC]
+		dataType: double
+		formatString: 0
+		lineageTag: ba2878b4-cccc-42e6-930c-b0ef62565363
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PEP = LOOKUPVALUE('BD_ORÇAMENTO_26'[COD_CCONTABIL_PROJ],'BD_ORÇAMENTO_26'[OBJNR],f_compromisso[OBJNR])
+		lineageTag: e7fefc0c-cb4c-4817-9776-42657357ca59
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_compromisso = m
+		mode: import
+		source =
+				let
+				    Fonte = Odbc.Query("driver={HDBODBC};servernode=49fe4043-e21f-41df-87e1-7d3311e88a42.hana.prod-br10.hanacloud.ondemand.com:443;dsn=INBOUND DATASPHEARE", "--compromissado CAPEX SAP#(lf)#(lf)SELECT#(lf)#(tab)compr.mandt,#(lf)#(tab)compr.refbt tip_doc,#(lf)#(tab)compr.refbn num_docref,#(lf)#(tab)compr.rfpos num_itemdocref,#(lf)#(tab)compr.rfknt num_classcont,#(lf)#(tab)compr.rfart tip_docref,#(lf)#(tab)ltrim(compr.lifnr, 0) num_conta_forn,#(lf)#(tab)compr.lednr ledger,#(lf)#(tab)compr.objnr,#(lf)#(tab)compr.rftyp oper_ref,#(lf)#(tab)compr.vrgng oper_co,#(lf)#(tab)compr.gjahr exercicio,#(lf)#(tab)compr.wrttp categ_valor,#(lf)#(tab)compr.versn versao,#(lf)#(tab)compr.sakto classe_cto,#(lf)#(tab)compr.twaer moeda,#(lf)#(tab)compr.uname usuario,#(lf)#(tab)to_date(compr.bldat, 'YYYYMMDD') dt_doc,#(lf)#(tab)to_date(compr.budat, 'YYYYMMDD') dt_debprev,#(lf)#(tab)compr.perio periodo,#(lf)#(tab)compr.bukrs empresa,#(lf)#(tab)ltrim(compr.matnr, 0) cod_item,#(lf)#(tab)compr.sgtxt descr_item,#(lf)#(tab)compr.matkl grupo_mercadoria,#(lf)#(tab)compr.gesmng qtd_planej,#(lf)#(tab)compr.meinh un_med,#(lf)#(tab)compr.megbtr qtd_total,#(lf)#(tab)compr.mbgbtr qtd_tot_entrada,#(lf)#(tab)compr.meinb un_med_lanc,#(lf)#(tab)--compr.orgwth    vl_plan_moedaint,#(lf)#(tab)compr.whgbtr vl_tot_moedaint,#(lf)#(tab)--compr.orgwtk    vl_plan_moedaco,#(lf)#(tab)--compr.wkgbtr    vl_tot_moedaco,#(lf)#(tab)--compr.orgwtt    vl_plan_moedatransac,#(lf)#(tab)compr.wtgbtr vl_tot_moedatransac,#(lf)#(tab)--compr.orgwto    vl_plan_moedaobj,#(lf)#(tab)compr.wogbtr vl_tot_moedaobj,#(lf)#(tab)--compr.orgwtl    vl_plan_moedaledger,#(lf)#(tab)--compr.wlgbtr    vl_tot_moedaledger,#(lf)#(tab)compr.loekz cod_elim_doc,#(lf)#(tab)compr.dabrz dt_ref_liq#(lf)FROM#(lf)#(tab)INBOUND.GV_RT_cooi compr")
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection46db634e34518b8637c6",
+  "displayName": "2 | Acomp. CAPEX (Detalhado)",
+  "displayOption": "FitToPage",
+  "height": 1201,
+  "width": 1500,
+  "pageBinding": {
+    "name": "Pod3",
+    "type": "Default",
+    "parameters": [],
+    "acceptsFilterContext": "None"
+  },
+  "objects": {
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "252L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "type": "Tooltip",
+  "visualInteractions": [
+    {
+      "source": "726cb4d62069a4681230",
+      "target": "6d6e155587944ae5c3e9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "726cb4d62069a4681230",
+      "target": "712368e5007230bb45ec",
+      "type": "DataFilter"
+    },
+    {
+      "source": "712368e5007230bb45ec",
+      "target": "726cb4d62069a4681230",
+      "type": "NoFilter"
+    },
+    {
+      "source": "712368e5007230bb45ec",
+      "target": "6d6e155587944ae5c3e9",
+      "type": "NoFilter"
+    }
+  ]
+}

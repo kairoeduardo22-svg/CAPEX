@@ -1,0 +1,108 @@
+table BD_CCUSTO_DESTINO
+	lineageTag: c7b4a21d-e1b2-4720-8c73-b5c166fbf4f2
+
+	column COD_CCUSTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 715842de-4f54-4951-b639-8f0b5b1cfc57
+		summarizeBy: none
+		sourceColumn: COD_CCUSTO
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_CCUSTO
+		dataType: string
+		lineageTag: a627f7f0-9f59-4603-834d-859efe2659d1
+		summarizeBy: none
+		sourceColumn: DESC_CCUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCAT_CCUSTO
+		dataType: string
+		lineageTag: 57f3123f-3778-481e-9782-e235515e939c
+		summarizeBy: none
+		sourceColumn: CONCAT_CCUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_CCUSTO
+		dataType: string
+		lineageTag: ce5d850e-986c-464b-8c44-03ffe667750c
+		summarizeBy: none
+		sourceColumn: GP_CCUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column OPEX_USO
+		dataType: string
+		lineageTag: c14da744-c4cc-414e-8e00-4d725e2fed9d
+		summarizeBy: none
+		sourceColumn: OPEX_USO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_PROP
+		dataType: string
+		lineageTag: 48aca18d-8457-4762-b2e7-edb8a2c151dd
+		summarizeBy: none
+		sourceColumn: TP_PROP
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_PROCESSO
+		dataType: string
+		lineageTag: d9b7c482-499e-43f7-83fd-e174fa5dbc9a
+		summarizeBy: none
+		sourceColumn: GP_PROCESSO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_RATEIO
+		dataType: string
+		lineageTag: 9478cac9-9202-4390-b273-1ba6bc24c72c
+		summarizeBy: none
+		sourceColumn: GP_RATEIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CCUSTO_SAP
+		dataType: string
+		lineageTag: 362b909a-a1c6-4236-92d8-0e338b8d09e3
+		summarizeBy: none
+		sourceColumn: COD_CCUSTO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_CCUSTO_SAP
+		dataType: string
+		lineageTag: 0d1806e8-6caa-4db0-b427-af3a4a44067a
+		summarizeBy: none
+		sourceColumn: DESC_CCUSTO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCAT_CCUSTO_SAP
+		dataType: string
+		lineageTag: 94b1d88b-04fa-4b0a-a1a2-68a79a783992
+		summarizeBy: none
+		sourceColumn: CONCAT_CCUSTO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_CCUSTO_DESTINO-210c30aa-dbb1-44e3-8437-059007675254 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://valedotijuco-my.sharepoint.com/personal/relatorios_agricola_cmaa_ind_br/Documents/Drive%20Custos%20Agr%C3%ADcolas/Custos%20e%20Or%C3%A7amentos/9999%20-%20Power%20BI%20(Farlen)/BD_PARAMETROS/BD_PARAMETROS.xlsx"), null, true),
+				    BD_CCUSTO_PROCESSO_Table = Fonte{[Item="BD_CCUSTO_DESTINO",Kind="Table"]}[Data],
+				    #"Linhas Filtradas" = Table.SelectRows(BD_CCUSTO_PROCESSO_Table, each [COD_CCUSTO] >= 2000 and [COD_CCUSTO] <= 2999)
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

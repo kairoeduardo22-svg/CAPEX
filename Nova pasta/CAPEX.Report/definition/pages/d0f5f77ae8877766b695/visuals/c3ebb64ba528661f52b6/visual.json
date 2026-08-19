@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "c3ebb64ba528661f52b6",
+  "position": {
+    "x": 0,
+    "y": 402.23335719398716,
+    "z": 0,
+    "height": 258.38224767358628,
+    "width": 1199.3700787401576,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_cad_pep"
+                    }
+                  },
+                  "Property": "EMPRESA"
+                }
+              },
+              "queryRef": "d_cad_pep.EMPRESA",
+              "nativeQueryRef": "EMPRESA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_cad_pep"
+                    }
+                  },
+                  "Property": "PERFIL_PROJ"
+                }
+              },
+              "queryRef": "d_cad_pep.PERFIL_PROJ",
+              "nativeQueryRef": "PERFIL_PROJ"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "d_cad_pep"
+                        }
+                      },
+                      "Property": "VL_ORCADO_WTGES"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(d_cad_pep.VL_ORCADO_WTGES)",
+              "nativeQueryRef": "Soma de VL_ORCADO_WTGES"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "d_cad_pep"
+                        }
+                      },
+                      "Property": "VL_ORCADO_WTGEV"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(d_cad_pep.VL_ORCADO_WTGEV)",
+              "nativeQueryRef": "Soma de VL_ORCADO_WTGEV"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_cad_pep"
+                    }
+                  },
+                  "Property": "PRIORIDADE"
+                }
+              },
+              "queryRef": "d_cad_pep.PRIORIDADE",
+              "nativeQueryRef": "PRIORIDADE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_cad_pep"
+                    }
+                  },
+                  "Property": "NIVEL_HIERAR"
+                }
+              },
+              "queryRef": "d_cad_pep.NIVEL_HIERAR",
+              "nativeQueryRef": "NIVEL_HIERAR"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_cad_pep"
+                    }
+                  },
+                  "Property": "PERFIL_INV"
+                }
+              },
+              "queryRef": "d_cad_pep.PERFIL_INV",
+              "nativeQueryRef": "PERFIL_INV"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_cad_pep"
+                    }
+                  },
+                  "Property": "RESPONSAVEL"
+                }
+              },
+              "queryRef": "d_cad_pep.RESPONSAVEL",
+              "nativeQueryRef": "RESPONSAVEL"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "d_cad_pep"
+                  }
+                },
+                "Property": "EMPRESA"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

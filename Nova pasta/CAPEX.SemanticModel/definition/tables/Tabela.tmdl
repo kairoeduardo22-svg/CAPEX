@@ -1,0 +1,42 @@
+table Tabela
+	lineageTag: a20884ef-6b33-483a-8d5c-ea2e6d627344
+
+	column PROJETO
+		dataType: string
+		lineageTag: 33f32dad-159c-4340-b9d1-ace1127b7208
+		summarizeBy: none
+		sourceColumn: PROJETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CAPEX
+		dataType: string
+		lineageTag: bef79842-0f2d-48e8-aca3-0d71ff10acb7
+		summarizeBy: none
+		sourceColumn: ITEM_CAPEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' SALDO '
+		dataType: double
+		lineageTag: d69ca45c-03a3-48e7-8bc4-bdf731b842f6
+		summarizeBy: sum
+		sourceColumn: " SALDO "
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Tabela = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("nVjLbus2EP0VIqsW1WX0fiwpibaZSKJCUlr04n5M20WBAl0V/SL/WA8lOaadhDK6ChRphmdmzpwZ+vv3p2ken4KnUckXbiTRPVOGNKxrGfkJr37GO5KFIQ3DMAhD8vQjuJiwt0locf7z/IckLSeN7E68lYotD2zY7Ik+KBJnz3FuPUV5TuMqCrLC42nm57+bqZOajAzu9FRrI8x0/eCgpGGadLJhLf6u53wj7KhgKDu2nJSltIiyIPZh/r8nyYNoxOA555LOXg7CICc9H/AklBJHtjp/T26UxHvJFdooigQrxY2YXduooGlRBmXqLUw/Kq61VEuUh0m7HsJyv7THEQl6Jho4eM+M+JW9v9Kyu/G2RxQz1VO3mffnf2beIZ2adfOWondXVUWrsvTjClP4+A3/G1CbFYxL2yrfDy2MieK1fJu4JkaxQY9SGW5hSn31VOY0Tcqgyj+rseLwY/N8/r3nyiKR4H8/OsGU2SdILvYwvaVJzTrthFF8ZnwXxgK9F1rbZxSbq5mR4sVx8kgHsxX/UX7r9Y5pGBFj+WhLTnqjUcWjFMwxyzJa5kUQx54Tk5A0vAMhANkyrJe16ETLbEI/JDGFw9QXAidi0ObKTTEYrgZuNqRTc5JOWtOI5mUV5IkPH9ghDWeQNcsPLg0K1TALtRHCcRaXNEtTf3ptUURru/D5ypU7Nzmt9qok+rHjK1FGVL05ufagSlEEhU8OFO/lbIXaPnRya52D4sLJdZzQLN4BEmXrtBhPckB2mme4buRw4o1Y4amDaJdgWS+G0/lffLQJJ1lUqZY3R8a0SmL/kS3Xr0aOn+Q/ovGHxAEMhHN6t66ZXhtVDg2UVG6UM7IGFpe6UUVzpDEr/c1ig/LLc0kLL2M3P8gfNMcGZYEYy9zm/NfQuumB0icPNPCGaRQjW2eaz2VK0xKz2McWSCxDG1mWoLVUJ4ZXC/TItbFfsMlIZFDMzB1K+1KDR94sJITeAls73U3FkuZxFhSZD1pBDKs7bvQeopKmuwLKBkAibOzQ31tzzEgm1IQt47/D1GtvfCbVDls3n9cOeLQwBc2zMsgij+8BslRL+bqyZjBKdvy6ALmusr3QXVdi6Rizxm+gCcP9XH7AIThzo+psBMDVj/aCTfd9NwxddrxUyCZQiRsPURgHiZc28S2695C5/jLo9IEJvFBxrxwPOJoGYXeQq00CXUyCdKdLtxVijckHIaH5A0vRJokLd+1ShWUFNXS9xHkSJF+CEsPMld5uA+teZsTRtY+SKCgrn0aob4ijxcDAkMI6ACzbINd2hCyk6hzZwXaQP850iVUcbu6XcVpGVRDmvuRE2AmgCi0XiA6LF0DdaUP0CY/d3f8IHC8SKxM+I6cbwzh7TKjWvb6ecF+xO/QigGppC/cgbAqDq1kY6Ykv5VtjLMv+NNp9xd4amsaQg8QmtSr2u7vcbjy+GQkPh0ldmvX2qpBH+yRckwtKs65n5Jctdn1Vae7um2kVJL7COcHZYWED83VqEfuDM/Oq47gXnmrJVOuQO0mDyKdBM4NWbAyyEvR1yeJiL00JeZtYq9AmTbeuNCeuajzeMBLrzF627SaksaQq125vfVnVc9N2e5PhrRPmZYBer2RJkO/cY2xhNAV39NL0NsXeQZyHQe67Y9iwRulafIhpu9jaTUeAsHc39buKpEFpf7z48R8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [PROJETO = _t, ITEM_CAPEX = _t, #" SALDO " = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"PROJETO", type text}, {"ITEM_CAPEX", type text}, {" SALDO ", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navegação
+

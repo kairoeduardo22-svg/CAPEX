@@ -1,0 +1,172 @@
+relationship b5cd0f72-2f61-44c9-8e37-b541783e4835
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: BD_TAP_CAPEX.CHAVE_TAP
+	toColumn: BD_RELACAO_CAPEX.CHAVE_TAP
+
+relationship 56beee7d-6b36-43a7-8d06-8a5c20b5f85f
+	fromColumn: BD_ORC_CAPEX.UNIDADE
+	toColumn: BD_UNIDADE.UNIDADE
+
+relationship 5bec7c00-be3b-4805-ac12-cfb263513118
+	isActive: false
+	fromColumn: BD_CALENDAR.PERIODO
+	toColumn: BD_CALEND_SAFRA.PERIODO
+
+relationship 4f9b3540-603c-4b2c-96a2-b7a082219648
+	fromColumn: BD_AUX_PROJETO.UNIDADE
+	toColumn: BD_UNIDADE.UNIDADE
+
+relationship 9d8e183e-619d-4b95-90f0-78b88e9e4d86
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BD_RC_BAIXA.DATA_APROVACAO_REQUISICAO
+	toColumn: LocalDateTable_9e56606d-c465-4866-b2bd-84a6e000e807.Date
+
+relationship 53d6cd49-37c9-44e0-86e6-8fb69379195a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BD_RC_BAIXA.DATA_REQUISICAO
+	toColumn: LocalDateTable_8d9b20fe-3672-403b-8a42-e7a0c8f3a93e.Date
+
+relationship 16fa08df-b478-41fd-8783-ee432f56c732
+	fromColumn: BD_RC_BAIXA.UNIDADE_GERADA
+	toColumn: BD_UNIDADE.INSTANCIA
+
+relationship 381ce2ff-1aee-4bbb-86ae-f67699ad02ae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CMAA_PO_BAIXA.DATA_LANCAMENTO
+	toColumn: LocalDateTable_0e9df51a-1fe7-4392-81d8-cf4f081a2258.Date
+
+relationship a2648c78-a09e-4a19-8436-d962e3bb158a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CMAA_VW_CADASTRO_ITENS.DT_ALTERACAO
+	toColumn: LocalDateTable_5addda7d-0c6e-4655-8041-1ecfeb8d75aa.Date
+
+relationship AutoDetected_912314c4-1fe7-45de-ae67-2d9c78a79a6f
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: BD_CCUSTO_RESP.COD_CCUSTO
+	toColumn: BD_CCUSTO_DESTINO.COD_CCUSTO
+
+relationship 51ac044f-d221-4370-a776-13382851a799
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_real.DT_DOC
+	toColumn: LocalDateTable_3c52dfb8-cbd4-474a-b38e-a3814263bf5f.Date
+
+relationship 007c4419-e7fa-4303-a572-339ab22eb7e0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_real.DT_ENT_DOC
+	toColumn: LocalDateTable_6c3032a0-9b23-4a6e-b04a-1e1ae67c74a7.Date
+
+relationship ae36a75c-235a-45ec-a409-b25a6bbe3dec
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_compromisso.DT_DOC
+	toColumn: LocalDateTable_4f5f58f6-383c-4c1c-a885-d945342ab90e.Date
+
+relationship ca01394c-6ee6-4580-bd8c-692b4a26aae6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_orcado.DT_CRIACAO
+	toColumn: LocalDateTable_1a2b279a-511e-4cad-981f-da1e87cc8d13.Date
+
+relationship c3084a7b-6fb8-4696-a362-e55e2701f88d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_orcado.DT_ULT_MODIFICACAO
+	toColumn: LocalDateTable_270a0606-cd20-4baa-9c42-52cd8d50ef6d.Date
+
+relationship 037f2dcb-050d-4497-bde5-cc61b0022aa0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_cad_pep.DT_CRIACAO
+	toColumn: LocalDateTable_7b6099fd-4a6e-4d45-ab1b-886586315c0d.Date
+
+relationship 8cf4e98f-b3c8-4de8-a85b-3f2d2d7fe0e4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_cad_pep.DT_BS_INIC
+	toColumn: LocalDateTable_171e820f-4a6e-4096-86cf-c45f21747355.Date
+
+relationship 08ea2884-a65e-4f32-9ec5-14de41204b51
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_cad_pep.DT_BS_FIM
+	toColumn: LocalDateTable_20bf81ba-7484-4ec4-9a93-1d88daef3540.Date
+
+relationship 7b17eaac-5f4a-4aec-95d2-aa7ee6e17fd1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_cad_pep.DT_PREV_INIC
+	toColumn: LocalDateTable_20f955f3-f45f-4cb7-b632-a0ec0a0180ed.Date
+
+relationship c9731cc5-0a10-4032-a55b-361e9fb5c635
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_cad_pep.DT_PREV_FIM
+	toColumn: LocalDateTable_ff3fc306-591c-458c-828d-9aae38277314.Date
+
+relationship e726f0d0-5694-4cb5-91ec-fd65185c56bb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: d_cad_pep.DT_ENC_TEC
+	toColumn: LocalDateTable_839be21f-1e85-45a3-a36d-f857af071754.Date
+
+relationship AutoDetected_d6350148-0055-423d-8e55-bd456ebe9b27
+	fromColumn: BD_ORÇAMENTO_26.UNIDADE
+	toColumn: BD_UNIDADE.UNIDADE
+
+relationship 23033773-8015-4402-b6ab-a357fbc615ed
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BD_CALENDAR2.Date
+	toColumn: LocalDateTable_3a612db2-dd88-405c-8cf7-c8f5a36125f4.Date
+
+relationship 99b4e9e1-78d4-42c2-8eaf-e3ebfd6a6187
+	isActive: false
+	fromColumn: CMAA_PO_REALIZADO_CAPEX.DATA_LANCAMENTO
+	toColumn: BD_CALENDAR2.Date
+
+relationship dc199687-e1a3-e6d3-14ad-1449c1cbda49
+	toCardinality: many
+	fromColumn: f_compromisso.OBJNR
+	toColumn: BD_ORÇAMENTO_26.OBJNR
+
+relationship 8c95dbf7-05a8-4fe1-8195-2cff691aecb2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: f_compromisso.DT_DEBPREV
+	toColumn: LocalDateTable_423e3fa9-4c5b-4238-a6ab-8d2bf14b1d4a.Date
+
+relationship 6d237cf9-fc32-4b41-926c-903e96764b42
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BD_ORÇAMENTO_26.DATA_PEP
+	toColumn: LocalDateTable_45c5941b-3815-401b-9a3f-94794a1f0a66.Date
+
+relationship a0e1c647-63a2-61ab-73ec-5cdc28ac6836
+	toCardinality: many
+	fromColumn: BD_ENTRADA_NF.ELEMENTO_PEP
+	toColumn: BD_ORÇAMENTO_26.COD_CCONTABIL_PROJ
+
+relationship e4613e77-e9af-2865-4da4-89380c0f7c3f
+	fromColumn: BD_MOV_CAPEX.CHAVE_MOV
+	toColumn: BD_ORÇAMENTO_26.CHAVE_MOV
+
+relationship AutoDetected_2e5428a1-59ea-4f49-95e9-8eddb26a67ac
+	fromColumn: f_real.objnr
+	toColumn: d_cad_pep.OBJNR
+
+relationship ae5deab0-7202-b9c1-349b-2c3a3610ecea
+	toCardinality: many
+	fromColumn: f_real.ELEMENTO_PEP
+	toColumn: BD_ORÇAMENTO_26.COD_CCONTABIL_PROJ
+
+relationship AutoDetected_ff66cc19-e475-48aa-beb8-15fddf44a20e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Tabela.ITEM_CAPEX
+	toColumn: BD_ORÇAMENTO_26.ITEM_CAPEX
+
+relationship 9d74b6ce-c73c-4659-84d4-b0e8d8dc1139
+	joinOnDateBehavior: datePartOnly
+	fromColumn: BD_CALENDAR.Date
+	toColumn: LocalDateTable_10febac7-7bee-49f6-8c8a-177e4da17720.Date
+
+relationship 76350eb0-d6b8-3426-b174-91bb741a56f7
+	isActive: false
+	fromColumn: f_real.DT_LANCAMENTO
+	toColumn: BD_CALENDAR.Date
+
+relationship 0c0c52e2-7746-6c9a-ae3c-5c4722985b5d
+	isActive: false
+	fromColumn: BD_ENTRADA_NF.DT_LANC
+	toColumn: BD_CALENDAR.Date
+

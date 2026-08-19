@@ -1,0 +1,405 @@
+table BD_RC_BAIXA
+	excludeFromModelRefresh
+	lineageTag: 43f8c404-141d-403d-8e72-561ef3afe421
+
+	column UNIDADE_GERADA
+		dataType: string
+		lineageTag: cc57421c-1bcf-40d5-9e4f-c5e921902ff2
+		summarizeBy: none
+		sourceColumn: UNIDADE_GERADA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_REQ
+		dataType: string
+		lineageTag: 04a34250-7f92-4658-95b3-ea167f89e7a2
+		summarizeBy: none
+		sourceColumn: NUM_REQ
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS_REQUISICAO
+		dataType: string
+		lineageTag: caa38812-19f3-471a-a1dd-33f1143b8e28
+		summarizeBy: none
+		sourceColumn: STATUS_REQUISICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_APROVACAO_REQUISICAO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f2fbfcac-4f5f-4142-be17-8ca6fefdd0e5
+		summarizeBy: none
+		sourceColumn: DATA_APROVACAO_REQUISICAO
+
+		variation Variation
+			isDefault
+			relationship: 9d8e183e-619d-4b95-90f0-78b88e9e4d86
+			defaultHierarchy: LocalDateTable_9e56606d-c465-4866-b2bd-84a6e000e807.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column APROVADOR
+		dataType: string
+		lineageTag: 04120443-34f9-4983-8a02-88c3cf1d448f
+		summarizeBy: none
+		sourceColumn: APROVADOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBSERVACAO_REQUISICAO
+		dataType: string
+		lineageTag: 4f72c165-561b-42ea-b99d-20ec54a85896
+		summarizeBy: none
+		sourceColumn: OBSERVACAO_REQUISICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATA_REQUISICAO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d9a457f0-2a88-4541-9012-389ed7e1409d
+		summarizeBy: none
+		sourceColumn: DATA_REQUISICAO
+
+		variation Variation
+			isDefault
+			relationship: 53d6cd49-37c9-44e0-86e6-8fb69379195a
+			defaultHierarchy: LocalDateTable_8d9b20fe-3672-403b-8a42-e7a0c8f3a93e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TIPO_REQUISICAO
+		dataType: string
+		lineageTag: 39566747-6bb3-4f59-80cc-ecf5acf293d9
+		summarizeBy: none
+		sourceColumn: TIPO_REQUISICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA_ITEM
+		dataType: string
+		lineageTag: 8b223ad8-bbd1-4489-b59e-e1d37fd9ad76
+		summarizeBy: none
+		sourceColumn: CATEGORIA_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA_DESC
+		dataType: string
+		lineageTag: 8acc4ef6-4f96-40a7-983c-9b578c7bebbc
+		summarizeBy: none
+		sourceColumn: CATEGORIA_DESC
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUB_CATEGORIA_DESC
+		dataType: string
+		lineageTag: 759b08fa-91dc-4b81-a47a-51f761dd02b3
+		summarizeBy: none
+		sourceColumn: SUB_CATEGORIA_DESC
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODIGO_ITEM
+		dataType: string
+		lineageTag: b158cbfc-5fa5-4c67-aa7d-7fd9333b2aa0
+		summarizeBy: none
+		sourceColumn: CODIGO_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM
+		dataType: string
+		lineageTag: 5cffcbf2-2862-4df7-b01f-42bff3111d4c
+		summarizeBy: none
+		sourceColumn: ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTIDADE_SOLICITADA_REQ
+		dataType: double
+		lineageTag: 4c8aaa0e-37d7-4084-abab-22cd9495ba86
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE_SOLICITADA_REQ
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REQUISITANTE
+		dataType: string
+		lineageTag: 4e5adc04-1ac2-4180-9471-7626003f3a6e
+		summarizeBy: none
+		sourceColumn: REQUISITANTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONTA_CONTABIL
+		dataType: string
+		lineageTag: 174f7f6f-f970-4bfc-807b-d1069b5231bd
+		summarizeBy: none
+		sourceColumn: CONTA_CONTABIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_CONTA_CONTABIL
+		dataType: string
+		lineageTag: a57305f5-7d25-47d8-98f7-bc99a3d821dd
+		summarizeBy: none
+		sourceColumn: DESC_CONTA_CONTABIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CCUSTO
+		dataType: string
+		lineageTag: 8f08d654-8d8c-44f7-855a-99fbd34a8d12
+		summarizeBy: none
+		sourceColumn: CCUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CCUSTO_DESC
+		dataType: string
+		lineageTag: 5c9d26bd-6e55-4e26-ac84-b8347ce530b6
+		summarizeBy: none
+		sourceColumn: CCUSTO_DESC
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROJETO
+		dataType: string
+		lineageTag: 046d2cef-e45c-4d2a-8037-5d1c0dfcabc5
+		summarizeBy: none
+		sourceColumn: PROJETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRECO_UNITARIO_REQUISICAO
+		dataType: double
+		lineageTag: 7e7b82c2-7dac-4d55-bc17-e967af47be03
+		summarizeBy: sum
+		sourceColumn: PRECO_UNITARIO_REQUISICAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OS_PIMS_SISMA
+		dataType: string
+		lineageTag: b0510d76-f795-4ed6-884a-078f1a9c24f9
+		summarizeBy: none
+		sourceColumn: OS_PIMS_SISMA
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS_LINHA
+		dataType: string
+		lineageTag: da9465ab-e094-481a-946a-d5f3b11285a8
+		summarizeBy: none
+		sourceColumn: STATUS_LINHA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORDEM_COMPRA
+		dataType: double
+		lineageTag: 86320434-a0f9-4648-af19-fd31422418dc
+		summarizeBy: sum
+		sourceColumn: ORDEM_COMPRA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column STATUS_OC
+		dataType: string
+		lineageTag: ed2c014e-5704-4dde-b0f3-7812ab5d38bd
+		summarizeBy: none
+		sourceColumn: STATUS_OC
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS_LINHA_OC
+		dataType: string
+		lineageTag: aeee8c1d-72aa-4ba7-b003-728705f9899d
+		summarizeBy: none
+		sourceColumn: STATUS_LINHA_OC
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTIA_REQUISICAO
+		dataType: double
+		lineageTag: fb4658cc-9e37-41c6-9789-05af65c62d21
+		summarizeBy: sum
+		sourceColumn: QUANTIA_REQUISICAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUANTIA_FATURADA_OC
+		dataType: double
+		lineageTag: d23a098a-4a37-45f4-a4f9-3173cf9d0537
+		summarizeBy: sum
+		sourceColumn: QUANTIA_FATURADA_OC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_TOT_OC
+		dataType: double
+		lineageTag: f5ee0ea9-46c2-4141-9ba7-953c634729ff
+		summarizeBy: sum
+		sourceColumn: VALOR_TOT_OC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUANTIDADE_OC
+		dataType: double
+		lineageTag: 648b3589-4000-4968-a252-3e91b9677877
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE_OC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PRECO_UNITARIO_OC
+		dataType: double
+		lineageTag: 78e8caf2-64e0-4e19-aa89-194659e528fa
+		summarizeBy: sum
+		sourceColumn: PRECO_UNITARIO_OC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QUANTIDADE_FATURADA
+		dataType: double
+		lineageTag: c1284e29-a188-4cd3-95ae-1d1510886b4a
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE_FATURADA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_FATURADO
+		dataType: double
+		lineageTag: 578722d1-cd40-425f-aa8b-2d9465bd6ea6
+		summarizeBy: sum
+		sourceColumn: VALOR_FATURADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_COMPROMISSADO
+		dataType: double
+		lineageTag: 4d9435f3-83db-4f8e-b061-16f2b564edd8
+		summarizeBy: sum
+		sourceColumn: VALOR_COMPROMISSADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition BD_RC_BAIXA-a9f2a5b3-f6b3-4af7-b135-b20b06d02798 = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("pbip", [HierarchicalNavigation=true]),
+				    PBI = Fonte{[Schema="PBI"]}[Data],
+				    CMAA_BAIXA_ESTOQUE_CAPEX1 = PBI{[Name="CMAA_BAIXA_ESTOQUE_CAPEX"]}[Data],
+				    #"Valor Substituído" = Table.ReplaceValue(CMAA_BAIXA_ESTOQUE_CAPEX1,"UVT","UVT OU",Replacer.ReplaceText,{"INSTANCIA"}),
+				    #"Valor Substituído1" = Table.ReplaceValue(#"Valor Substituído","UVP","UVP OU",Replacer.ReplaceText,{"INSTANCIA"}),
+				    #"Valor Substituído2" = Table.ReplaceValue(#"Valor Substituído1","UCP","UCP OU",Replacer.ReplaceText,{"INSTANCIA"}),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Valor Substituído2",{{"INSTANCIA", "UNIDADE_GERADA"}}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Renomeadas",{"UNIDADE_GERADA", "N_REQ", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "STATUS", "TOTAL_LINHA_OC", "DT_APROVACAO", "NOME_APROVADOR", "DESCRICAO", "JUSTIFICATIVA", "OBSERVACAO", "DT_CRIACAO", "DESTINO", "TIPO_REQUIS", "FINALIDADE", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "REQUISITANTE", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "NUM_OS", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Colunas Renomeadas1" = Table.RenameColumns(#"Colunas Reordenadas",{{"N_REQ", "NUM_REQ"}}),
+				    #"Colunas Reordenadas1" = Table.ReorderColumns(#"Colunas Renomeadas1",{"UNIDADE_GERADA", "NUM_REQ", "DT_CRIACAO", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "STATUS", "TOTAL_LINHA_OC", "DT_APROVACAO", "NOME_APROVADOR", "DESCRICAO", "JUSTIFICATIVA", "OBSERVACAO", "DESTINO", "TIPO_REQUIS", "FINALIDADE", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "REQUISITANTE", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "NUM_OS", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Colunas Renomeadas2" = Table.RenameColumns(#"Colunas Reordenadas1",{{"DT_CRIACAO", "DATA_REQUISICAO"}}),
+				    #"Colunas Reordenadas2" = Table.ReorderColumns(#"Colunas Renomeadas2",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUIS", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "STATUS", "TOTAL_LINHA_OC", "DT_APROVACAO", "NOME_APROVADOR", "DESCRICAO", "JUSTIFICATIVA", "OBSERVACAO", "DESTINO", "FINALIDADE", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "REQUISITANTE", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "NUM_OS", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Colunas Renomeadas3" = Table.RenameColumns(#"Colunas Reordenadas2",{{"TIPO_REQUIS", "TIPO_REQUISICAO"}}),
+				    #"Colunas Reordenadas3" = Table.ReorderColumns(#"Colunas Renomeadas3",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DT_APROVACAO", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "STATUS", "TOTAL_LINHA_OC", "NOME_APROVADOR", "DESCRICAO", "JUSTIFICATIVA", "OBSERVACAO", "DESTINO", "FINALIDADE", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "REQUISITANTE", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "NUM_OS", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Colunas Renomeadas4" = Table.RenameColumns(#"Colunas Reordenadas3",{{"DT_APROVACAO", "DATA_APROVACAO_REQUISICAO"}}),
+				    #"Colunas Reordenadas4" = Table.ReorderColumns(#"Colunas Renomeadas4",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "NOME_APROVADOR", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "STATUS", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "OBSERVACAO", "DESTINO", "FINALIDADE", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "NUM_OS", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Colunas Renomeadas5" = Table.RenameColumns(#"Colunas Reordenadas4",{{"NOME_APROVADOR", "APROVADOR"}}),
+				    #"Colunas Reordenadas5" = Table.ReorderColumns(#"Colunas Renomeadas5",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "NUM_OS", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "STATUS", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "OBSERVACAO", "DESTINO", "FINALIDADE", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Colunas Renomeadas6" = Table.RenameColumns(#"Colunas Reordenadas5",{{"NUM_OS", "OS_PIMS_SISMA"}}),
+				    #"Colunas Reordenadas6" = Table.ReorderColumns(#"Colunas Renomeadas6",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "STATUS", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Colunas Renomeadas7" = Table.RenameColumns(#"Colunas Reordenadas6",{{"OBSERVACAO", "OBSERVACAO_REQUISICAO"}}),
+				    #"Colunas Reordenadas7" = Table.ReorderColumns(#"Colunas Renomeadas7",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Colunas Renomeadas8" = Table.RenameColumns(#"Colunas Reordenadas7",{{"STATUS", "STATUS_REQUISICAO"}}),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Colunas Renomeadas8", "STATUS_LINHA", each ([STATUS_REQUISICAO])),
+				    #"Colunas Reordenadas8" = Table.ReorderColumns(#"Personalização Adicionada",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Colunas Reordenadas8",{{"STATUS_LINHA", type text}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Tipo Alterado", "ORDEM_COMPRA", each ([NUM_REQ])),
+				    #"Colunas Reordenadas9" = Table.ReorderColumns(#"Personalização Adicionada1",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Colunas Reordenadas9",{{"ORDEM_COMPRA", type number}}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Tipo Alterado1", "STATUS_OC", each ([STATUS_REQUISICAO])),
+				    #"Colunas Reordenadas10" = Table.ReorderColumns(#"Personalização Adicionada2",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Tipo Alterado2" = Table.TransformColumnTypes(#"Colunas Reordenadas10",{{"STATUS_OC", type text}}),
+				    #"Personalização Adicionada3" = Table.AddColumn(#"Tipo Alterado2", "STATUS_LINHA_OC", each ("Fechado")),
+				    #"Colunas Reordenadas11" = Table.ReorderColumns(#"Personalização Adicionada3",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Tipo Alterado3" = Table.TransformColumnTypes(#"Colunas Reordenadas11",{{"STATUS_LINHA_OC", type text}}),
+				    #"Colunas Reordenadas12" = Table.ReorderColumns(#"Tipo Alterado3",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "COD_ITEM", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "ITEM", "QUANT_ITENS", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Colunas Renomeadas9" = Table.RenameColumns(#"Colunas Reordenadas12",{{"COD_ITEM", "CODIGO_ITEM"}}),
+				    #"Colunas Reordenadas13" = Table.ReorderColumns(#"Colunas Renomeadas9",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANT_ITENS", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "VALOR_PAC", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Colunas Renomeadas10" = Table.RenameColumns(#"Colunas Reordenadas13",{{"QUANT_ITENS", "QUANTIDADE_SOLICITADA_REQ"}}),
+				    #"Colunas Reordenadas14" = Table.ReorderColumns(#"Colunas Renomeadas10",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "VALOR_PAC", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Colunas Renomeadas11" = Table.RenameColumns(#"Colunas Reordenadas14",{{"VALOR_PAC", "PRECO_UNITARIO_REQUISICAO"}}),
+				    #"Personalização Adicionada4" = Table.AddColumn(#"Colunas Renomeadas11", "QUANTIA_REQUISICAO", each ([QUANTIDADE_SOLICITADA_REQ]*[PRECO_UNITARIO_REQUISICAO])),
+				    #"Colunas Reordenadas15" = Table.ReorderColumns(#"Personalização Adicionada4",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Tipo Alterado4" = Table.TransformColumnTypes(#"Colunas Reordenadas15",{{"QUANTIA_REQUISICAO", type number}}),
+				    #"Personalização Adicionada5" = Table.AddColumn(#"Tipo Alterado4", "QUANTIA_FATURADA_OC", each ([QUANTIA_REQUISICAO])),
+				    #"Colunas Reordenadas16" = Table.ReorderColumns(#"Personalização Adicionada5",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "QUANTIA_FATURADA_OC", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Tipo Alterado5" = Table.TransformColumnTypes(#"Colunas Reordenadas16",{{"QUANTIA_FATURADA_OC", type number}}),
+				    #"Personalização Adicionada6" = Table.AddColumn(#"Tipo Alterado5", "VALOR_TOT_OC", each ([QUANTIA_FATURADA_OC])),
+				    #"Colunas Reordenadas17" = Table.ReorderColumns(#"Personalização Adicionada6",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "QUANTIA_FATURADA_OC", "VALOR_TOT_OC", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "QUANTIDADE_DISTRIBUIDA", "TOTAL"}),
+				    #"Tipo Alterado6" = Table.TransformColumnTypes(#"Colunas Reordenadas17",{{"VALOR_TOT_OC", type number}}),
+				    #"Colunas Reordenadas18" = Table.ReorderColumns(#"Tipo Alterado6",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "QUANTIA_FATURADA_OC", "VALOR_TOT_OC", "QUANTIDADE_DISTRIBUIDA", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "TOTAL"}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Colunas Reordenadas18",{"QUANTIDADE_DISTRIBUIDA"}),
+				    #"Personalização Adicionada7" = Table.AddColumn(#"Colunas Removidas", "QUANTIDADE_OC", each ([QUANTIDADE_SOLICITADA_REQ])),
+				    #"Colunas Reordenadas19" = Table.ReorderColumns(#"Personalização Adicionada7",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "QUANTIA_FATURADA_OC", "VALOR_TOT_OC", "QUANTIDADE_OC", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "TOTAL"}),
+				    #"Tipo Alterado7" = Table.TransformColumnTypes(#"Colunas Reordenadas19",{{"QUANTIDADE_OC", type number}}),
+				    #"Personalização Adicionada8" = Table.AddColumn(#"Tipo Alterado7", "PRECO_UNITARIO_OC", each ([PRECO_UNITARIO_REQUISICAO])),
+				    #"Colunas Reordenadas20" = Table.ReorderColumns(#"Personalização Adicionada8",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "QUANTIA_FATURADA_OC", "VALOR_TOT_OC", "QUANTIDADE_OC", "PRECO_UNITARIO_OC", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "TOTAL"}),
+				    #"Tipo Alterado8" = Table.TransformColumnTypes(#"Colunas Reordenadas20",{{"PRECO_UNITARIO_OC", type number}}),
+				    #"Personalização Adicionada9" = Table.AddColumn(#"Tipo Alterado8", "QUANTIDADE_FATURADA", each ([QUANTIDADE_SOLICITADA_REQ])),
+				    #"Colunas Reordenadas21" = Table.ReorderColumns(#"Personalização Adicionada9",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "QUANTIA_FATURADA_OC", "VALOR_TOT_OC", "QUANTIDADE_OC", "PRECO_UNITARIO_OC", "QUANTIDADE_FATURADA", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "TOTAL"}),
+				    #"Tipo Alterado9" = Table.TransformColumnTypes(#"Colunas Reordenadas21",{{"QUANTIDADE_FATURADA", type number}}),
+				    #"Personalização Adicionada10" = Table.AddColumn(#"Tipo Alterado9", "VALOR_FATURADO", each ([QUANTIA_REQUISICAO])),
+				    #"Colunas Reordenadas22" = Table.ReorderColumns(#"Personalização Adicionada10",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "QUANTIA_FATURADA_OC", "VALOR_TOT_OC", "QUANTIDADE_OC", "PRECO_UNITARIO_OC", "QUANTIDADE_FATURADA", "VALOR_FATURADO", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "TOTAL"}),
+				    #"Tipo Alterado10" = Table.TransformColumnTypes(#"Colunas Reordenadas22",{{"VALOR_FATURADO", type number}}),
+				    #"Personalização Adicionada11" = Table.AddColumn(#"Tipo Alterado10", "VALOR_COMPROMISSADO", each (0)),
+				    #"Colunas Reordenadas23" = Table.ReorderColumns(#"Personalização Adicionada11",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "QUANTIA_FATURADA_OC", "VALOR_TOT_OC", "QUANTIDADE_OC", "PRECO_UNITARIO_OC", "QUANTIDADE_FATURADA", "VALOR_FATURADO", "VALOR_COMPROMISSADO", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CTA_REQUISICAO", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "TOTAL"}),
+				    #"Tipo Alterado11" = Table.TransformColumnTypes(#"Colunas Reordenadas23",{{"VALOR_COMPROMISSADO", type number}}),
+				    #"Colunas Reordenadas24" = Table.ReorderColumns(#"Tipo Alterado11",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "QUANTIA_FATURADA_OC", "VALOR_TOT_OC", "QUANTIDADE_OC", "PRECO_UNITARIO_OC", "QUANTIDADE_FATURADA", "VALOR_FATURADO", "VALOR_COMPROMISSADO", "CTA_REQUISICAO", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CONTA_DESC", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "TOTAL"}),
+				    #"Colunas Renomeadas12" = Table.RenameColumns(#"Colunas Reordenadas24",{{"CTA_REQUISICAO", "CONTA_CONTABIL"}}),
+				    #"Colunas Reordenadas25" = Table.ReorderColumns(#"Colunas Renomeadas12",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "QUANTIA_FATURADA_OC", "VALOR_TOT_OC", "QUANTIDADE_OC", "PRECO_UNITARIO_OC", "QUANTIDADE_FATURADA", "VALOR_FATURADO", "VALOR_COMPROMISSADO", "CONTA_CONTABIL", "CONTA_DESC", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "TOTAL"}),
+				    #"Colunas Renomeadas13" = Table.RenameColumns(#"Colunas Reordenadas25",{{"CONTA_DESC", "DESC_CONTA_CONTABIL"}}),
+				    #"Colunas Reordenadas26" = Table.ReorderColumns(#"Colunas Renomeadas13",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "QUANTIA_FATURADA_OC", "VALOR_TOT_OC", "QUANTIDADE_OC", "PRECO_UNITARIO_OC", "QUANTIDADE_FATURADA", "VALOR_FATURADO", "VALOR_COMPROMISSADO", "CONTA_CONTABIL", "DESC_CONTA_CONTABIL", "PROJETO", "ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID", "CENTRO_CUSTO", "CCUSTO_DESC", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "TOTAL"}),
+				    #"Colunas Removidas1" = Table.RemoveColumns(#"Colunas Reordenadas26",{"ORIGEM", "DT_ENVIO", "SEQ_LINHAS", "SUB_INVENTARIO", "TOTAL_LINHA_OC", "DESCRICAO", "JUSTIFICATIVA", "DESTINO", "FINALIDADE", "TO_PERSON_ID"}),
+				    #"Colunas Reordenadas27" = Table.ReorderColumns(#"Colunas Removidas1",{"UNIDADE_GERADA", "NUM_REQ", "DATA_REQUISICAO", "TIPO_REQUISICAO", "DATA_APROVACAO_REQUISICAO", "REQUISITANTE", "APROVADOR", "OS_PIMS_SISMA", "OBSERVACAO_REQUISICAO", "STATUS_REQUISICAO", "STATUS_LINHA", "ORDEM_COMPRA", "STATUS_OC", "STATUS_LINHA_OC", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "QUANTIDADE_SOLICITADA_REQ", "QUANTIA_REQUISICAO", "PRECO_UNITARIO_REQUISICAO", "QUANTIA_FATURADA_OC", "VALOR_TOT_OC", "QUANTIDADE_OC", "PRECO_UNITARIO_OC", "QUANTIDADE_FATURADA", "VALOR_FATURADO", "VALOR_COMPROMISSADO", "CONTA_CONTABIL", "DESC_CONTA_CONTABIL", "CENTRO_CUSTO", "CCUSTO_DESC", "PROJETO", "VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "TOTAL"}),
+				    #"Colunas Removidas2" = Table.RemoveColumns(#"Colunas Reordenadas27",{"VALOR_UNIT", "DT_BAIXA", "EQUIPAMENTO", "ULTIMO_PRECO", "TOTAL"}),
+				    #"Colunas Renomeadas14" = Table.RenameColumns(#"Colunas Removidas2",{{"CENTRO_CUSTO", "CCUSTO"}}),
+				    #"Valor Substituído3" = Table.ReplaceValue(#"Colunas Renomeadas14","Fechado","Aprovado",Replacer.ReplaceText,{"STATUS_REQUISICAO"}),
+				    #"Valor Substituído4" = Table.ReplaceValue(#"Valor Substituído3","Fechado","Aprovado",Replacer.ReplaceText,{"STATUS_LINHA"}),
+				    #"Valor Substituído5" = Table.ReplaceValue(#"Valor Substituído4","Fechado","Aprovado",Replacer.ReplaceText,{"STATUS_OC"}),
+				    #"Tipo Alterado12" = Table.TransformColumnTypes(#"Valor Substituído5",{{"DATA_REQUISICAO", type date}, {"DATA_APROVACAO_REQUISICAO", type date}})
+				in
+				    #"Tipo Alterado12"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navegação
+

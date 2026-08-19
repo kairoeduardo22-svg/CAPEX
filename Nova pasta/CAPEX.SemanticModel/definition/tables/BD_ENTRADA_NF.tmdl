@@ -1,0 +1,155 @@
+table BD_ENTRADA_NF
+	excludeFromModelRefresh
+	lineageTag: 742cb32f-9b84-458d-a54a-6f486dfaf750
+
+	column DT_LANC
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 53284450-ecc5-4233-b2ac-eaa755c894c6
+		summarizeBy: none
+		sourceColumn: DT_LANC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NUM_PED
+		dataType: string
+		lineageTag: ad89185a-f7af-4ae1-8510-cb466e83a74a
+		summarizeBy: none
+		sourceColumn: NUM_PED
+
+		annotation SummarizationSetBy = Automatic
+
+	column ELEMENTO_PEP
+		dataType: string
+		lineageTag: 78b40bb5-984a-411c-b9d9-ae9bf90ee740
+		summarizeBy: none
+		sourceColumn: ELEMENTO_PEP
+
+		annotation SummarizationSetBy = Automatic
+
+	column C_CUSTO
+		dataType: int64
+		formatString: 0
+		lineageTag: d96a7034-a7ac-423a-a647-a7cc264cb7c0
+		summarizeBy: sum
+		sourceColumn: C_CUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM
+		dataType: int64
+		formatString: 0
+		lineageTag: 6451ec72-eb16-4ca3-beff-56403554f61a
+		summarizeBy: sum
+		sourceColumn: ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_ITEM
+		dataType: string
+		lineageTag: 8aa49e4e-9aa2-49ec-85a8-3708d3068cbe
+		summarizeBy: none
+		sourceColumn: DESC_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD
+		dataType: double
+		lineageTag: 218a2ecd-5b5a-4651-afc2-2d28139572ca
+		summarizeBy: sum
+		sourceColumn: QTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MOEDA
+		dataType: string
+		lineageTag: d62a8fa4-d8c8-4f9b-9ade-1051ba2ec3b6
+		summarizeBy: none
+		sourceColumn: MOEDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: double
+		formatString: #,0
+		lineageTag: fb77219f-d34b-4f81-99af-49c9fe45dcac
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column NUM_DOC
+		dataType: int64
+		formatString: 0
+		lineageTag: d7fc5970-524a-46ef-b166-e0426929bed2
+		summarizeBy: sum
+		sourceColumn: NUM_DOC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NF
+		dataType: string
+		lineageTag: 1200cb79-6b61-484e-9238-a06ec26f13db
+		summarizeBy: none
+		sourceColumn: NF
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORNECEDOR
+		dataType: string
+		lineageTag: a6ef2bcd-404d-4702-bc5f-8d2d8816c932
+		summarizeBy: none
+		sourceColumn: FORNECEDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE
+		dataType: string
+		lineageTag: ef93e24b-484b-49c9-a45d-f09537ebd986
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FOLHA_SERV
+		dataType: string
+		lineageTag: 1496c6c9-afba-420a-aac6-b9352548516e
+		summarizeBy: none
+		sourceColumn: FOLHA_SERV
+
+		annotation SummarizationSetBy = Automatic
+
+	column NF_OU_FS = IF(BD_ENTRADA_NF[NF]<>BLANK(),BD_ENTRADA_NF[NF],BD_ENTRADA_NF[FOLHA_SERV])
+		lineageTag: 1814604d-8b8a-4bd9-97c3-174984b70983
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column NF_CANCEL
+		dataType: string
+		lineageTag: 568f7b95-e4ef-4927-87fb-f50568f2e762
+		summarizeBy: none
+		sourceColumn: NF_CANCEL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_ENTRADA_NF = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("pbip", [HierarchicalNavigation=true, Query="/*#(lf)-- =============================================================================#(lf)-- Título: ENTRADA DE NOTAS FISCAIS CAPEX#(lf)-- Objetivo: Listar todas as notas fiscais que foram escrituradas em projetos.#(lf)-- Autor: FARLEN EURIPEDES DE OLIVEIRA JUNIOR#(lf)-- Data de Criação: 30/05/2025#(lf)-- Data da Última Modificação: 03/06/2025 #(lf)-- Modificado por: FARLEN EURIPEDES DE OLIVEIRA JUNIOR#(lf)-- =============================================================================#(lf)*/#(lf)WITH --Rodar a tabela de CO primeiro somente com pedido e elemento PEP#(lf)ELEMENTO_PEP AS(#(lf)    SELECT DISTINCT#(lf)        ebeln, --Pedido de compra#(lf)        pspnr, --Elemento PEP#(lf)        matnr --Material#(lf)        #(lf)    FROM #(lf)        S4HANA.covp --Tabela CO#(lf)        #(lf)    WHERE #(lf)        pspnr <> ' '#(lf)        AND ebeln <> ' ')#(lf)#(lf)SELECT#(lf)    TO_DATE(ltrim(t1.budat,0),'YYYYMMDD')AS DT_LANC,#(lf)    --t1.bewtp AS TIPO_LANC,#(lf)    --t1.shkzg AS NATUREZA,#(lf)    DECODE(t1.werks, --Nomeando as unidades com base na coluna CENTRO#(lf)        'UVT1','UVT',#(lf)        'UVT2','UVT',#(lf)        'UVP1','UVP',#(lf)        'UVP2','UVP',#(lf)        'UCP1','UCP'#(lf)        )AS UNIDADE,#(lf)    --t5.prart AS SETOR,#(lf)    t1.ebeln AS NUM_PED,#(lf)    t3.pspnr AS ELEMENTO_PEP,#(lf)    t5.fkstl AS C_CUSTO,#(lf)    t1.matnr AS ITEM,#(lf)    t4.maktg AS DESC_ITEM,#(lf)    t1.menge AS QTD,#(lf)    t1.waers AS MOEDA,#(lf)    --t1.arewr AS VALOR,#(lf)    --t1.dmbtr AS VALOR,#(lf)    CASE#(lf)        WHEN t1.arewr <> 0 THEN t1.arewr#(lf)        ELSE t1.dmbtr#(lf)        END AS VALOR,#(lf)    t1.belnr AS NUM_DOC,#(lf)    t2.nfenum AS NF,#(lf)    t2.name1 AS FORNECEDOR,#(lf)    CASE#(lf)        WHEN t1.lfbnr LIKE '5%' THEN ' ' --Zerando códigos que não são folhas de serviço#(lf)        ELSE t1.lfbnr#(lf)        END AS FOLHA_SERV,#(lf)    t2.cancel AS NF_CANCEL#(lf)#(lf)FROM#(lf)    S4HANA.ekbe t1 --Tabela histórico de movimentações#(lf)#(lf)LEFT JOIN S4HANA.j_1bnfdoc t2 --Tabela de dados de cabeçalho de NF#(lf)    ON t1.belnr = t2.belnr --Amarração de chave entre a tabela de cabeçalho e entrada de nota#(lf)#(lf)LEFT JOIN ELEMENTO_PEP t3 --Tabela CO#(lf)    ON t1.ebeln || t1.matnr = t3.ebeln || t3.matnr --Amarração de chave entre a tabela CO e entrada de nota#(lf)#(lf)LEFT JOIN S4HANA.makt t4 --Tabela de materiais#(lf)    ON t1.matnr = t4.matnr --Amarração de chave entre a tabela de materiais e entrada de nota#(lf)    #(lf)LEFT JOIN S4HANA.prps t5 --Tabela de cadastro de PEP#(lf)    ON t3.pspnr = t5.posid --Amarração de chave entre a tabela de cadastro de PEP e tabela CO#(lf) #(lf)WHERE#(lf)    --t1.ebeln = '4500046751'#(lf)    t1.bewtp = 'Q' --Nota faturada#(lf)    AND t1.shkzg = 'S' --Filtrar somente débito#(lf)    --AND t2.cancel = ' ' --Filtrar somente notas que não foram canceladas, contudo, se deixar o filtro ativo não tras as folhas de serviço (melhor filtrar no power query)#(lf)    AND TO_DATE(t1.budat,'YYYYMMDD') >= to_date('20260401','YYYYMMDD') --Filtro de periodo#(lf)    AND t5.prart = 'AG' --Filtro de setor#(lf)    --AND t3.pspnr = 'UVP.2023.021.001'"]),
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([NF_CANCEL] <> "X")),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"DT_LANC", type date}, {"C_CUSTO", Int64.Type}, {"ITEM", Int64.Type}, {"NUM_DOC", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

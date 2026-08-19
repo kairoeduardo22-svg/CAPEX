@@ -1,0 +1,352 @@
+table CMAA_PO_REALIZADO_CAPEX
+	excludeFromModelRefresh
+	lineageTag: b907d84c-379d-4632-bd55-69ade841b66b
+
+	column UNIDADE_GERADA
+		dataType: string
+		lineageTag: 7f07cf39-e6a7-4229-9683-0f3c0465d197
+		summarizeBy: none
+		sourceColumn: UNIDADE_GERADA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESCRICAO_REQUISICAO
+		dataType: string
+		lineageTag: 25db93ae-d77e-4b03-bdea-77d14fb3ab2d
+		summarizeBy: none
+		sourceColumn: DESCRICAO_REQUISICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_REQUISICAO
+		dataType: string
+		lineageTag: 55f758c7-c9c6-46ee-9186-6cd28b2798af
+		summarizeBy: none
+		sourceColumn: TIPO_REQUISICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column OS_PIMS_SISMA
+		dataType: string
+		lineageTag: 6761ca14-1f6c-4aaa-a25b-4aaca90210a6
+		summarizeBy: none
+		sourceColumn: OS_PIMS_SISMA
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTIDADE_DISTRIBUIDA
+		dataType: double
+		lineageTag: bde44b8f-6af4-48e5-a6a5-1b40d126bae9
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE_DISTRIBUIDA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CATEGORIA_ITEM
+		dataType: string
+		lineageTag: dcb99e99-0867-4099-ba22-381560cd85ba
+		summarizeBy: none
+		sourceColumn: CATEGORIA_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA_DESC
+		dataType: string
+		lineageTag: 5e5a88a8-db53-4430-9a4a-ba6141afac65
+		summarizeBy: none
+		sourceColumn: CATEGORIA_DESC
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUB_CATEGORIA_DESC
+		dataType: string
+		lineageTag: ffa2e466-67bc-4f55-82e7-116cfdf28b05
+		summarizeBy: none
+		sourceColumn: SUB_CATEGORIA_DESC
+
+		annotation SummarizationSetBy = Automatic
+
+	column CODIGO_ITEM
+		dataType: string
+		lineageTag: 931d361f-911d-40e7-968a-d052a49fab78
+		summarizeBy: none
+		sourceColumn: CODIGO_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM
+		dataType: string
+		lineageTag: 81d261aa-90a7-4f86-9700-a2ce6844b07b
+		summarizeBy: none
+		sourceColumn: ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONTA_CONTABIL
+		dataType: string
+		lineageTag: 863b44d9-9c7c-4894-b972-ee94b9c57888
+		summarizeBy: none
+		sourceColumn: CONTA_CONTABIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CENTRO_CUSTO
+		dataType: string
+		lineageTag: 946c743c-6889-4968-b660-b760be4e35e0
+		summarizeBy: none
+		sourceColumn: CENTRO_CUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROJETO
+		dataType: string
+		lineageTag: ad5f0338-679c-44f8-bad3-591463b03d6d
+		summarizeBy: none
+		sourceColumn: PROJETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column QUANTIDADE
+		dataType: double
+		lineageTag: 71fe30fc-3873-4a95-9638-6cff015f6d84
+		summarizeBy: sum
+		sourceColumn: QUANTIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NUM_OC
+		dataType: double
+		lineageTag: 7b8b141b-0596-46b2-9b46-fc53667b9d56
+		summarizeBy: sum
+		sourceColumn: NUM_OC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VALOR_CONTABILIZADO
+		dataType: double
+		formatString: #,0
+		lineageTag: ecc8b936-5f7f-40dc-96a7-6e2e618a60fb
+		summarizeBy: sum
+		sourceColumn: VALOR_CONTABILIZADO
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column DATA_LANCAMENTO
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 87673b41-92e0-4034-bd9a-656f2ce987f3
+		summarizeBy: none
+		sourceColumn: DATA_LANCAMENTO
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SAFRA = LOOKUPVALUE(BD_CALENDAR[SAFRA],BD_CALENDAR[Date],CMAA_PO_REALIZADO_CAPEX[DATA_LANCAMENTO])
+		lineageTag: c88545bd-3a54-44f6-9987-27ede74f3ac4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE = CMAA_PO_REALIZADO_CAPEX[PROJETO]&"|"&CMAA_PO_REALIZADO_CAPEX[NUM_OC2]&"|"&CMAA_PO_REALIZADO_CAPEX[CODIGO_ITEM]&"|"&CMAA_PO_REALIZADO_CAPEX[CHECK_OC]
+		lineageTag: d5dd0c1b-3676-4c1b-a61d-a24bdf9a5754
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHECK_QTD = IF(CMAA_PO_REALIZADO_CAPEX[QUANTIDADE_DISTRIBUIDA]=CMAA_PO_REALIZADO_CAPEX[QUANTIDADE],TRUE(),FALSE())
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 85987a4a-7570-4500-88fe-60a0bf6d4181
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR_CONTABILIZADO2 = CMAA_PO_REALIZADO_CAPEX[VALOR_CONTABILIZADO]
+		formatString: #,0
+		lineageTag: febfb697-df3e-4f9f-9f21-695558c5b629
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column SAFRA_ESAFRA
+		dataType: string
+		lineageTag: 9324be3e-7b48-4a67-b4f7-4f1185d6b18c
+		summarizeBy: none
+		sourceColumn: SAFRA_ESAFRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO
+		dataType: string
+		lineageTag: 681ace84-895d-488f-8b1b-b279829232d2
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOLICITANTE
+		dataType: string
+		lineageTag: 22ae1b18-1f70-4185-9ce8-d35dbbaf8626
+		summarizeBy: none
+		sourceColumn: SOLICITANTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column AREA
+		dataType: string
+		lineageTag: 15b99cb2-e3a2-401c-b8a6-b162e46c74da
+		summarizeBy: none
+		sourceColumn: AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHECK_OC = TRUE()
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ae5af807-57bc-4ee1-9e11-ec7a15d727cc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMERO_NOTA_FISCAL
+		dataType: double
+		formatString: 0.00
+		lineageTag: fe040d84-2fa0-489e-9693-4ee2d12fb23b
+		summarizeBy: sum
+		sourceColumn: NUMERO_NOTA_FISCAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORNECEDOR
+		dataType: string
+		lineageTag: ecb32c28-875c-4ef8-8e22-832563082e9e
+		summarizeBy: none
+		sourceColumn: FORNECEDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUMERO_REQUISICAO
+		dataType: string
+		lineageTag: 785cd13a-ded6-4e4f-9571-79cbc480589c
+		summarizeBy: none
+		sourceColumn: NUMERO_REQUISICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINHA_REQUISICAO
+		dataType: double
+		lineageTag: 997df303-d840-4972-b1d3-1193c14ee1c6
+		summarizeBy: sum
+		sourceColumn: LINHA_REQUISICAO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LINHA_DA_OC
+		dataType: double
+		lineageTag: 508e47af-5240-45c3-82bb-c4b64d6733a7
+		summarizeBy: sum
+		sourceColumn: LINHA_DA_OC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REQUISITION_HEADER_ID
+		dataType: double
+		lineageTag: 06364c8f-01f4-44b2-ac8e-bc609e3fb569
+		summarizeBy: count
+		sourceColumn: REQUISITION_HEADER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column REQUISITION_LINE_ID
+		dataType: double
+		lineageTag: 03d130fd-ccaa-40b0-80c1-aa0ad6ebff02
+		summarizeBy: count
+		sourceColumn: REQUISITION_LINE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ORIGEM
+		dataType: string
+		lineageTag: 640a6c2b-c47e-497e-b01e-b075001d1f81
+		summarizeBy: none
+		sourceColumn: ORIGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_LINHA_OC
+		dataType: string
+		lineageTag: 0a0d497a-68fa-42c7-8e83-cd4cdc4aa098
+		summarizeBy: none
+		sourceColumn: TIPO_LINHA_OC
+
+		annotation SummarizationSetBy = Automatic
+
+	column PO_DISTRIBUTION_ID
+		dataType: double
+		lineageTag: 04363a66-0893-4095-ba5f-cd95c27031ea
+		summarizeBy: count
+		sourceColumn: PO_DISTRIBUTION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INVOICE_LINE_ID
+		dataType: double
+		lineageTag: d1c82ef6-0df4-459b-a060-8b8fd1a583dc
+		summarizeBy: count
+		sourceColumn: INVOICE_LINE_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NUM_OC2 = IF(AND(CMAA_PO_REALIZADO_CAPEX[NUM_OC]=265394,CMAA_PO_REALIZADO_CAPEX[CENTRO_CUSTO]="2067"),CMAA_PO_REALIZADO_CAPEX[NUM_OC]+10000000,IF(AND(CMAA_PO_REALIZADO_CAPEX[NUM_OC]=265394,CMAA_PO_REALIZADO_CAPEX[CENTRO_CUSTO]="2072"),CMAA_PO_REALIZADO_CAPEX[NUM_OC]+20000000,IF(AND(CMAA_PO_REALIZADO_CAPEX[NUM_OC]=268897,CMAA_PO_REALIZADO_CAPEX[CENTRO_CUSTO]="2083"),CMAA_PO_REALIZADO_CAPEX[NUM_OC]+10000000,IF(AND(CMAA_PO_REALIZADO_CAPEX[NUM_OC]=268897,CMAA_PO_REALIZADO_CAPEX[CENTRO_CUSTO]="2084"),CMAA_PO_REALIZADO_CAPEX[NUM_OC]+20000000,CMAA_PO_REALIZADO_CAPEX[NUM_OC]))))
+		lineageTag: 7fe447ce-ad37-4892-9202-6823c2c8d5bf
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition CMAA_PO_REALIZADO_CAPEX-40af7912-0814-40b6-a1a4-119f0fac0e65 = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("pbip", [HierarchicalNavigation=true]),
+				    PBI = Fonte{[Schema="PBI"]}[Data],
+				    CMAA_PO_REALIZADO_CAPEX1 = PBI{[Name="CMAA_PO_REALIZADO_CAPEX"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(CMAA_PO_REALIZADO_CAPEX1,{{"DATA_LANCAMENTO", type date}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each [DATA_LANCAMENTO] > #date(2021, 3, 31)),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Linhas Filtradas",{{"NUM_OC", type number}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado1",{"PO_HEADER_ID", "AP_INVOICE_ID", "NOME_UNIDADE_GERADA", "NOTA_REQUISICAO", "NOTA_AO_COMPRADOR", "TIPO_NOTA", "DATA_EMISSAO", "CONDICAO_PAGAMENTO", "VALOR_ADIANTAMENTO", "LINE_LOCATION_ID"}),
+				    #"Colunas Reordenadas" = Table.ReorderColumns(#"Colunas Removidas",{"UNIDADE_GERADA", "DESCRICAO_REQUISICAO", "TIPO_REQUISICAO", "OS_PIMS_SISMA", "QUANTIDADE_DISTRIBUIDA", "CATEGORIA_ITEM", "CATEGORIA_DESC", "SUB_CATEGORIA_DESC", "CODIGO_ITEM", "ITEM", "CONTA_CONTABIL", "CENTRO_CUSTO", "PROJETO", "SAFRA_ESAFRA", "TIPO", "SOLICITANTE", "AREA", "QUANTIDADE", "NUM_OC", "VALOR_CONTABILIZADO", "DATA_LANCAMENTO", "NUMERO_NOTA_FISCAL", "FORNECEDOR"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Colunas Reordenadas", each [PROJETO] <> "3003000060")
+				in
+				    #"Linhas Filtradas1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

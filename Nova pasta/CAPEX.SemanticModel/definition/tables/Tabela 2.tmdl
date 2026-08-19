@@ -1,0 +1,43 @@
+table 'Tabela 2'
+	lineageTag: 9f3289d9-7234-4669-bc30-693a8eef3e53
+
+	column TIPO
+		lineageTag: 989cc1c5-d043-4b82-b3a7-456ba5d4351c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Tabela (2)[TIPO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROJETO
+		lineageTag: dc362d40-0800-4172-b563-53a16fc4d4b4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Tabela[PROJETO]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CAPEX
+		lineageTag: 42f7cf89-74bf-4f2d-a174-ac66379bfea6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Tabela[ITEM_CAPEX]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' SALDO '
+		lineageTag: 29f111ff-55ca-47c2-93ba-80c6d9f27bb5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Tabela[ SALDO ]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Tabela 2' = calculated
+		mode: import
+		source = SUMMARIZECOLUMNS('Tabela (2)'[TIPO],Tabela[PROJETO],Tabela[ITEM_CAPEX],Tabela[ SALDO ])
+
+	annotation PBI_Id = 848194f86b724e5aa5513298d17528d1
+

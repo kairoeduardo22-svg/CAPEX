@@ -1,0 +1,117 @@
+table BD_MOV_CAPEX
+	lineageTag: 29621670-cb2c-4be1-9218-8227b70f955d
+
+	column UNIDADE
+		dataType: string
+		lineageTag: b8774d87-10e9-46e1-8d62-ec3ef3a0fd2f
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_LANÇAMENTO
+		dataType: string
+		lineageTag: ed7ca2a8-777c-4255-83c4-bea6349e6057
+		summarizeBy: none
+		sourceColumn: TP_LANÇAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CAPEX_ORIGEM
+		dataType: string
+		lineageTag: 7fa51c74-8fe0-447b-8a54-df9bc1a92af8
+		summarizeBy: none
+		sourceColumn: ITEM_CAPEX_ORIGEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CAPEX_DESTINO
+		dataType: string
+		lineageTag: 3b5703b7-2cef-4265-93c0-dbd73451b0b5
+		summarizeBy: none
+		sourceColumn: ITEM_CAPEX_DESTINO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: double
+		formatString: #,0
+		lineageTag: 8da17fbf-b7a1-43f2-815d-3aab864702e1
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR_MOV = IF(BD_MOV_CAPEX[TP_LANÇAMENTO]="CREDITO",-BD_MOV_CAPEX[VALOR],BD_MOV_CAPEX[VALOR])
+		dataType: double
+		formatString: #,0
+		lineageTag: a6eb1a64-9261-405c-ae5b-3ea47a2ac24e
+		summarizeBy: sum
+
+		changedProperty = FormatString
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column SAFRA
+		dataType: string
+		lineageTag: aaee02a9-c08f-4218-9aea-82f7a1b41c26
+		summarizeBy: none
+		sourceColumn: SAFRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE_MOV = BD_MOV_CAPEX[ITEM_CAPEX_DESTINO]&"|"&BD_MOV_CAPEX[SAFRA]
+		lineageTag: 03a2c224-7274-435c-82bc-7da9f0a15ac0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBSERVACAO
+		dataType: string
+		lineageTag: 2a22ec62-0dec-4248-8f83-49ad617fda3b
+		summarizeBy: none
+		sourceColumn: OBSERVACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column __PowerAppsId__
+		dataType: string
+		lineageTag: 08fb0013-fdcd-49c8-882b-3859667d8052
+		summarizeBy: none
+		sourceColumn: __PowerAppsId__
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CAPEX_DRE = IF(BD_MOV_CAPEX[ITEM_CAPEX_ORIGEM]=BLANK(),BD_MOV_CAPEX[ITEM_CAPEX_DESTINO],BD_MOV_CAPEX[ITEM_CAPEX_ORIGEM])
+		lineageTag: a3b86772-304c-460e-b061-cb40656665ac
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CAPEX_DESTINO_CREDITO
+		dataType: string
+		lineageTag: 99059c2d-2ddb-4407-aeb0-c647335e941f
+		summarizeBy: none
+		sourceColumn: ITEM_CAPEX_DESTINO_CREDITO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_MOV_CAPEX-8ae4d309-c916-45d9-a588-c17f21a63816 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://valedotijuco-my.sharepoint.com/personal/relatorios_agricola_cmaa_ind_br/Documents/Drive%20Custos%20Agr%C3%ADcolas/Custos%20e%20Or%C3%A7amentos/02.1%20Capex/Power%20Bi/BD_MOVIMENTA%C3%87%C3%83O%202026.xlsx"), null, true),
+				    BD_MOV_CAPEX_Table = Fonte{[Item="BD_MOV_CAPEX",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(BD_MOV_CAPEX_Table,{{"UNIDADE", type text}, {"TP_LANÇAMENTO", type text}, {"ITEM_CAPEX_ORIGEM", type text}, {"ITEM_CAPEX_DESTINO", type text}, {"VALOR", type number}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([SAFRA] = "SFR 26/27"))
+				in
+				    #"Linhas Filtradas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

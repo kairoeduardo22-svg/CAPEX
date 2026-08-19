@@ -1,0 +1,35 @@
+table BD_CALENDAR2
+	lineageTag: 20db8b94-485c-424d-ab27-e06b646f7252
+
+	column Date
+		formatString: General Date
+		lineageTag: e5ae9d1b-e32b-43af-bd13-d6fd1d3f10d0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 23033773-8015-4402-b6ab-a357fbc615ed
+			defaultHierarchy: LocalDateTable_3a612db2-dd88-405c-8cf7-c8f5a36125f4.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO = MONTH(BD_CALENDAR2[Date])&"/"&YEAR(BD_CALENDAR2[Date])
+		lineageTag: aff63874-879a-48b8-8e7e-fce920ee4337
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SAFRA = LOOKUPVALUE(BD_CALEND_SAFRA[SAFRA],BD_CALEND_SAFRA[PERIODO],BD_CALENDAR2[PERIODO])
+		lineageTag: eced3976-d5cb-40c3-a7fb-8b4a7c99de23
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_CALENDAR2-c5c5500b-b5c8-4e9c-8250-85dd9b4b0772 = calculated
+		mode: import
+		source = CALENDAR(date(2025,04,01),date(2030,03,31))
+
+	annotation PBI_Id = 4a1a2e8841854ea6941b1cac4533e083
+

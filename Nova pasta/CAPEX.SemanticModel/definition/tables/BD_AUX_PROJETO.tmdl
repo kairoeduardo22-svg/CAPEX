@@ -1,0 +1,33 @@
+table BD_AUX_PROJETO
+	lineageTag: 515fcd61-fbe2-414c-9817-ecd792b9d85b
+
+	column COD_PROJETO2
+		lineageTag: 8aa4d355-8c56-4087-9291-fe858329c8dc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: BD_RELACAO_CAPEX[COD_PROJETO2]
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_OS
+		lineageTag: 23b12ea8-9f2e-4d46-8ffc-8e51995e7a50
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: BD_RELACAO_CAPEX[COD_OS]
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE
+		lineageTag: aa9e4d6c-1d57-41f7-aee9-b871ff36b6c1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: BD_RELACAO_CAPEX[UNIDADE]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_AUX_PROJETO-f951cf64-038d-4652-acaa-fd2e9011ea4c = calculated
+		mode: import
+		source = SUMMARIZECOLUMNS(BD_RELACAO_CAPEX[COD_PROJETO2],BD_RELACAO_CAPEX[COD_OS],BD_RELACAO_CAPEX[UNIDADE])
+
+	annotation PBI_Id = b4d92d0d9a63438fbb7c4ffd9e74d88d
+

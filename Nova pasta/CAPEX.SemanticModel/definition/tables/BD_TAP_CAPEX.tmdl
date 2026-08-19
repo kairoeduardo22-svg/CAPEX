@@ -1,0 +1,104 @@
+table BD_TAP_CAPEX
+	lineageTag: fc123103-0aa3-4b3b-8349-368980896409
+
+	measure VALOR_SALDO = SUM(BD_TAP_CAPEX[VALOR])-[VL_DISPOSTO]
+		formatString: #,0
+		lineageTag: 8d90aa33-c211-4683-bfa6-3ff61c6be640
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure VALOR_SALDO2 = [ORÇADO_25]-[VL_DISPOSTO]
+		formatString: #,0
+		lineageTag: 0b5ab36a-75d2-45da-a4ba-cc6b46395937
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column UNIDADE
+		dataType: string
+		lineageTag: 2811595a-7c89-4a3d-b12d-2d25d363e319
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_TAP
+		dataType: string
+		lineageTag: 68e543be-f432-435c-b553-7faae7a8fd81
+		summarizeBy: none
+		sourceColumn: COD_TAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_TAP
+		dataType: string
+		lineageTag: 993257ac-9cee-477a-ab6a-ac2f68afb50c
+		summarizeBy: none
+		sourceColumn: DESC_TAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0bae9c6c-97a3-4c81-a655-bfbdcdd454ba
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCAT_TAP = "("&BD_TAP_CAPEX[COD_TAP]&") "&BD_TAP_CAPEX[DESC_TAP]
+		lineageTag: a040828d-f796-4192-a759-c868e76620ad
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE_TAP = BD_TAP_CAPEX[UNIDADE]&BD_TAP_CAPEX[COD_TAP]
+		lineageTag: 8a180b37-c7fb-4b25-ae05-6df1c00e2d03
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column STS_TAP
+		dataType: string
+		lineageTag: 2994d995-0c1d-48eb-980c-2a6f75417c39
+		summarizeBy: none
+		sourceColumn: STS_TAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBSERVACAO
+		dataType: string
+		lineageTag: e20add95-bfcf-4f38-bdb9-141ff4dbf189
+		summarizeBy: none
+		sourceColumn: OBSERVACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column __PowerAppsId__
+		dataType: string
+		lineageTag: b6af055d-ba51-4524-84e5-5d4320498f6d
+		summarizeBy: none
+		sourceColumn: __PowerAppsId__
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_TAP_CAPEX-2c496bfc-5b0d-45d3-abc3-94635c0bee03 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://valedotijuco-my.sharepoint.com/personal/relatorios_agricola_cmaa_ind_br/Documents/Drive%20Custos%20Agr%C3%ADcolas/Custos%20e%20Or%C3%A7amentos/02%20-%20Custos/2.CAPEX/SFR%202025_26/Power%20Bi/BD_TAP.xlsx"), null, true),
+				    BD_TAP_CAPEX_Table = Fonte{[Item="BD_TAP_CAPEX",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(BD_TAP_CAPEX_Table,{{"UNIDADE", type text}, {"COD_TAP", type text}, {"DESC_TAP", type text}, {"VALOR", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

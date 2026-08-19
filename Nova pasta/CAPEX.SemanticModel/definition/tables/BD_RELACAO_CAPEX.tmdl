@@ -1,0 +1,97 @@
+table BD_RELACAO_CAPEX
+	excludeFromModelRefresh
+	lineageTag: 7204a66b-e430-4f77-b935-b99b9782fd04
+
+	column UNIDADE
+		dataType: string
+		lineageTag: 602b71f7-59e5-48de-9140-4c4196ca8698
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_PROJETO2
+		dataType: string
+		lineageTag: 8d03d3b5-c4cb-4b88-bfb9-df1fc8f801e4
+		summarizeBy: none
+		sourceColumn: COD_PROJETO2
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_TAP
+		dataType: string
+		lineageTag: eb5630ae-321c-4c29-89b1-eef6978fe0a2
+		summarizeBy: none
+		sourceColumn: COD_TAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_OS
+		dataType: string
+		lineageTag: 9e033ae5-b6b7-4a61-b3fb-56fc0956c979
+		summarizeBy: none
+		sourceColumn: COD_OS
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_REQ
+		dataType: int64
+		formatString: 0
+		lineageTag: 484b8f5e-1769-4c2e-a69f-0e9eafa492b7
+		summarizeBy: sum
+		sourceColumn: COD_REQ
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE_TAP = BD_RELACAO_CAPEX[UNIDADE]&BD_RELACAO_CAPEX[COD_TAP]
+		lineageTag: 04b3c1fc-edfc-4247-9d63-1afe54fb6b4d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SAFRA
+		dataType: string
+		lineageTag: 8944da56-5e27-4a13-ab74-bccc26cb2e80
+		summarizeBy: none
+		sourceColumn: SAFRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE_RELACAO = BD_RELACAO_CAPEX[COD_PROJETO2]&"|"&BD_RELACAO_CAPEX[SAFRA]
+		lineageTag: 0e71be41-ffda-45e3-b282-69003041573b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column OBSERVACAO
+		dataType: string
+		lineageTag: 1fdda395-4009-476a-957c-cd052ccb75ee
+		summarizeBy: none
+		sourceColumn: OBSERVACAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column __PowerAppsId__
+		dataType: string
+		lineageTag: 8aa1e0cf-499a-4171-8b9b-7cd197c09259
+		summarizeBy: none
+		sourceColumn: __PowerAppsId__
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_RELACAO_CAPEX-34d16a21-8375-412c-b903-ce132139ca12 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://valedotijuco-my.sharepoint.com/personal/relatorios_agricola_cmaa_ind_br/Documents/Drive%20Custos%20Agr%C3%ADcolas/Custos%20e%20Or%C3%A7amentos/9999%20-%20Power%20BI%20(Farlen)/BD_CAPEX/BD_RELACAO.xlsx"), null, true),
+				    BD_RELACAO_CAPEX_Table = Fonte{[Item="BD_RELACAO_CAPEX",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(BD_RELACAO_CAPEX_Table,{{"UNIDADE", type text}, {"COD_PROJETO2", type text}, {"COD_TAP", type text}, {"COD_OS", Int64.Type}, {"COD_REQ", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

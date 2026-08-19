@@ -1,0 +1,221 @@
+table BD_CCUSTO
+	lineageTag: 3c3d851c-23ee-40f8-b98b-05d5b83e7928
+
+	column COD_CCUSTO
+		dataType: string
+		lineageTag: 1933dc92-feb2-4236-85a0-7ac8e1e45eb3
+		summarizeBy: none
+		sourceColumn: COD_CCUSTO
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_CCUSTO
+		dataType: string
+		lineageTag: e796ecea-95d7-4c1c-976e-a1643cb2cf95
+		summarizeBy: none
+		sourceColumn: DESC_CCUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCAT_CCUSTO
+		dataType: string
+		lineageTag: 28b8abfb-575a-4fc7-af8e-7d5d32c5af0e
+		summarizeBy: none
+		sourceColumn: CONCAT_CCUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_PROP
+		dataType: string
+		lineageTag: 1e145e10-6f8d-40af-9813-cbd06a911cf2
+		summarizeBy: none
+		sourceColumn: TP_PROP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GP ADM'
+		dataType: string
+		lineageTag: 3986ceaa-8012-4845-a7c5-42fb5a13a57b
+		summarizeBy: none
+		sourceColumn: GP ADM
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GP OFICINA'
+		dataType: string
+		lineageTag: aa1401d6-2cdc-4efb-a3a6-1b90073bbaf2
+		summarizeBy: none
+		sourceColumn: GP OFICINA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GP 1 Manut'
+		dataType: string
+		lineageTag: f6a3e2ff-5c33-4678-871b-a00ff4353330
+		summarizeBy: none
+		sourceColumn: GP 1 Manut
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GP 2 Manut'
+		dataType: string
+		lineageTag: 4442ec02-fe98-4edf-921d-cdbaa1fde473
+		summarizeBy: none
+		sourceColumn: GP 2 Manut
+
+		annotation SummarizationSetBy = Automatic
+
+	column FORMAÇÃO
+		dataType: string
+		lineageTag: bb080409-0c22-42c8-8682-18377bc65cb1
+		summarizeBy: none
+		sourceColumn: FORMAÇÃO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PROCESSO GERAL'
+		dataType: string
+		lineageTag: f74dd32f-e6fa-4376-ab90-e0ffbc022417
+		summarizeBy: none
+		sourceColumn: PROCESSO GERAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CC_REC
+		dataType: int64
+		formatString: 0
+		lineageTag: 65bd3321-d76b-44cf-bdc0-d9026a477f3b
+		summarizeBy: sum
+		sourceColumn: CC_REC
+
+		annotation SummarizationSetBy = Automatic
+
+	column RECURSO
+		dataType: string
+		lineageTag: ed8f1c7c-456f-4255-81b0-d494e3197476
+		summarizeBy: none
+		sourceColumn: RECURSO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ativ. Mec'
+		dataType: string
+		lineageTag: 928cbe1b-24ad-456d-9d1c-cad8560174d5
+		summarizeBy: none
+		sourceColumn: Ativ. Mec
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CUSTEIO FRENTE PROPRIA'
+		dataType: string
+		lineageTag: eb67dfcf-2fc2-4c79-a00c-609d5b22007b
+		summarizeBy: none
+		sourceColumn: CUSTEIO FRENTE PROPRIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PROCESSO SEQ'
+		dataType: string
+		lineageTag: df62bc07-b0fc-4435-b3ac-aebba88e4347
+		summarizeBy: none
+		sourceColumn: PROCESSO SEQ
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PROCESSO INUMOS'
+		dataType: string
+		lineageTag: 8555491e-f3d5-4148-b020-9752eaf5dc5b
+		summarizeBy: none
+		sourceColumn: PROCESSO INUMOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GRUPO OPEX'
+		dataType: string
+		lineageTag: c39d46b7-95d7-43f1-b1a4-430d0ee4c6f6
+		summarizeBy: none
+		sourceColumn: GRUPO OPEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMENTARIO
+		dataType: string
+		lineageTag: 311a5618-3a0d-44a0-b31d-0eb5c166501a
+		summarizeBy: none
+		sourceColumn: COMENTARIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETAPA
+		dataType: string
+		lineageTag: d40a4fd4-9be0-4af7-b527-b6cf2b76765a
+		summarizeBy: none
+		sourceColumn: ETAPA
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGISTRO
+		dataType: string
+		lineageTag: 4fc49273-4833-4855-acd3-7a749b6c22c7
+		summarizeBy: none
+		sourceColumn: REGISTRO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ORACLE X SAP'
+		dataType: string
+		lineageTag: 67ee4d15-cb89-4d8a-9ada-1f24f270f6c3
+		summarizeBy: none
+		sourceColumn: ORACLE X SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column CC_ANTIGO
+		dataType: string
+		lineageTag: da597651-38b7-4585-a6ac-8701aa8f5ab6
+		summarizeBy: none
+		sourceColumn: CC_ANTIGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CLASSE OPERATIVA'
+		dataType: string
+		lineageTag: 2503e488-688f-4e27-b91f-88f2d63474ba
+		summarizeBy: none
+		sourceColumn: CLASSE OPERATIVA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EQUIPAMENTOS TERCEIROS'
+		dataType: string
+		lineageTag: 57dff1b0-68ba-4b44-8099-f58f9aa966f2
+		summarizeBy: none
+		sourceColumn: EQUIPAMENTOS TERCEIROS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CC_NOVO
+		dataType: string
+		lineageTag: 93c41d50-9aef-470c-a148-8bb96b749548
+		summarizeBy: none
+		sourceColumn: CC_NOVO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_CCUSTO-2fc44063-9d4e-49b7-acb6-10da889dc6ae = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://valedotijuco-my.sharepoint.com/personal/c1009879_cmaa_ind_br/Documents/Base%20CC%20SAP.xlsx"), null, true),
+				    #"CC AGRUPADO_Sheet" = Fonte{[Item="CC AGRUPADO",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"CC AGRUPADO_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"COD_CCUSTO", Int64.Type}, {"DESC_CCUSTO", type text}, {"CONCAT_CCUSTO", type text}, {"GP ADM", type text}, {"GP OFICINA", type text}, {"GP 1 Manut", type text}, {"GP 2 Manut", type text}, {"FORMAÇÃO", type text}, {"PROCESSO GERAL", type any}, {"CC_REC", Int64.Type}, {"RECURSO", type text}, {"Ativ. Mec", type text}, {"CUSTEIO FRENTE PROPRIA", type text}, {"PROCESSO SEQ", type any}, {"PROCESSO INUMOS", type any}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navegação
+

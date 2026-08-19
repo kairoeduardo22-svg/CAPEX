@@ -1,0 +1,243 @@
+table BD_ORC_CAPEX
+	excludeFromModelRefresh
+	lineageTag: 91613c24-1808-44f6-a96f-9b1d097c6091
+
+	measure ORÇADO = SUM('BD_ORÇAMENTO_26'[VALOR])+SUM(BD_MOV_CAPEX[VALOR_MOV])
+		formatString: #,0
+		lineageTag: c272c2dc-426e-48c7-818d-cb74dd8c835f
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure VAR_QTD = SUM(BD_ORC_CAPEX[QTD])-SUM(BD_RC[QUANTIDADE])
+		formatString: #,0
+		lineageTag: 2d5f7e96-2657-4408-8e63-ee5c6dd08d91
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure ORC_ORIGINAL = CALCULATE(IF(SUM('BD_ORÇAMENTO_26'[VALOR])=0,BLANK(),SUM('BD_ORÇAMENTO_26'[VALOR])),'BD_ORÇAMENTO_26'[ITEM_PROPHIX]<>"SEM ORÇAMENTO")
+		formatString: #,0
+		lineageTag: c8c0d802-0722-4a91-8e31-735b3e28291b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure VAR_ORC = BD_ORC_CAPEX[ORC_ORIGINAL]-[ORÇADO]
+		formatString: #,0
+		lineageTag: 6c3caed1-b97a-4740-987e-554f02c75a0d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure VAR_ORC% = DIVIDE([VAR_ORC],BD_ORC_CAPEX[ORC_ORIGINAL],-1)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6adfde27-4bb4-47e5-9d26-6ad0d19d6151
+
+	column UNIDADE
+		dataType: string
+		lineageTag: dd4c19b8-7d4f-4d1d-87ea-fdc77448f7b0
+		summarizeBy: none
+		sourceColumn: UNIDADE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CCUSTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 318a5bda-1742-43c3-93c5-16249d75bb7d
+		summarizeBy: sum
+		sourceColumn: COD_CCUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_PROPHIX
+		dataType: string
+		lineageTag: e8f8fccb-0682-4901-873c-ac38bf6aecb5
+		summarizeBy: none
+		sourceColumn: ITEM_PROPHIX
+
+		annotation SummarizationSetBy = Automatic
+
+	column ITEM_CAPEX
+		dataType: string
+		lineageTag: 99416129-d2e5-4052-8ac5-6f8840fdcfc1
+		summarizeBy: none
+		sourceColumn: ITEM_CAPEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALOR
+		dataType: double
+		formatString: #,0
+		lineageTag: 6bc87a9b-5ed2-48c2-8726-ffa8123a1938
+		summarizeBy: sum
+		sourceColumn: VALOR
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column CHAVE_ITEM_CAPEX = BD_ORC_CAPEX[UNIDADE]&"|"&BD_ORC_CAPEX[COD_CCUSTO]&"|"&BD_ORC_CAPEX[ITEM_CAPEX]&"|"&BD_ORC_CAPEX[SAFRA]
+		lineageTag: f54b1f6a-92b7-4ddd-808a-6b19ec4c74fc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCAT_CCUSTO = LOOKUPVALUE(BD_CCUSTO_DESTINO[CONCAT_CCUSTO],BD_CCUSTO_DESTINO[COD_CCUSTO],BD_ORC_CAPEX[COD_CCUSTO])
+		lineageTag: 5a8b4416-9a6d-4ba2-affa-68886caf0ad8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_CAPEX
+		dataType: string
+		lineageTag: 67883294-3559-4cb7-95d6-9be620433045
+		summarizeBy: none
+		sourceColumn: GP_CAPEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA
+		dataType: string
+		lineageTag: d9a40ec8-ae8b-4cd9-ad4c-95f43ebcebba
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TP_CAPEX
+		dataType: string
+		lineageTag: 3d662b3c-17c7-4798-b45c-0b3119d8c4ef
+		summarizeBy: none
+		sourceColumn: TP_CAPEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column STS_PROJETO
+		dataType: string
+		lineageTag: 266f97d8-0269-4d2f-a02b-f17185c38c4b
+		summarizeBy: none
+		sourceColumn: STS_PROJETO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TAP = IF(LOOKUPVALUE(BD_PROJETO_CAPEX[COD_PROJETO],BD_PROJETO_CAPEX[CHAVE_ITEM_CAPEX],BD_ORC_CAPEX[CHAVE_ITEM_CAPEX])<>BLANK(),TRUE(),FALSE())
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8fae1242-a26a-4801-bb33-aa409fe23b8d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD
+		dataType: double
+		formatString: #,0
+		lineageTag: 2d88b133-ec5a-413d-b01c-2fc1b8639dcb
+		summarizeBy: sum
+		sourceColumn: QTD
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column SAFRA
+		dataType: string
+		lineageTag: 1e214b10-68ed-49ba-9a72-a03ce24df541
+		summarizeBy: none
+		sourceColumn: SAFRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHAVE_MOV = BD_ORC_CAPEX[ITEM_CAPEX]&"|"&BD_ORC_CAPEX[SAFRA]
+		lineageTag: 8c0f659c-c5bc-4e78-8135-658fe88610f7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column STS_ORC
+		dataType: string
+		lineageTag: e40d6f17-9ffc-4c3b-afdb-8d6fda380f74
+		summarizeBy: none
+		sourceColumn: STS_ORC
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_STS_ORC = IF(BD_ORC_CAPEX[STS_ORC]="APROVADO",1,0)
+		formatString: 0
+		lineageTag: 14d4c5dc-aea4-4890-a4fb-b0b918b74775
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CCONTABIL_PROJ
+		dataType: string
+		lineageTag: 5ac6a23d-128e-4418-8ad6-a4f8da7fe12b
+		summarizeBy: none
+		sourceColumn: COD_CCONTABIL_PROJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_CCONTABIL_PROJ
+		dataType: string
+		lineageTag: cfe3a868-c0da-46aa-ad2a-062eea6381ea
+		summarizeBy: none
+		sourceColumn: DESC_CCONTABIL_PROJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCAT_CCONTABIL_PROJ = BD_ORC_CAPEX[COD_CCONTABIL_PROJ]&" - "&BD_ORC_CAPEX[DESC_CCONTABIL_PROJ]
+		lineageTag: 1b673d9c-706f-4f18-9efc-7be2735ae778
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column __PowerAppsId__
+		dataType: string
+		lineageTag: 899a9725-74da-48d2-9d33-9f12f60ad7b9
+		summarizeBy: none
+		sourceColumn: __PowerAppsId__
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONDICAO
+		dataType: string
+		lineageTag: cd3f79ea-84a6-48f0-aea1-998f301cbeb7
+		summarizeBy: none
+		sourceColumn: CONDICAO
+
+		annotation SummarizationSetBy = Automatic
+
+	column STS_FILTRO_ORC = IF(BD_ORC_CAPEX[ID_STS_ORC]=1,"APROVADO","EM ANDAMENTO")
+		lineageTag: b5ce9578-85c6-43c8-8fe6-8482d8652bdf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESPONSAVEL
+		dataType: string
+		lineageTag: 3e4665f9-5eef-44c2-aa75-f1a0904c12ec
+		summarizeBy: none
+		sourceColumn: RESPONSAVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_ORC_CAPEX-4faa0674-b031-408e-9056-a5a093dd3565 = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://valedotijuco-my.sharepoint.com/personal/relatorios_agricola_cmaa_ind_br/Documents/Drive%20Custos%20Agr%C3%ADcolas/Custos%20e%20Or%C3%A7amentos/9999%20-%20Power%20BI%20(Farlen)/BD_CAPEX/BD_OR%C3%87AMENTO.xlsx"), null, true),
+				    BD_ORC_CAPEX_Table = Fonte{[Item="BD_ORC_CAPEX",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(BD_ORC_CAPEX_Table,{{"UNIDADE", type text}, {"COD_CCUSTO", Int64.Type}, {"ITEM_PROPHIX", type text}, {"ITEM_CAPEX", type text}, {"VALOR", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,91 @@
+table f_orcado
+	lineageTag: aa72e618-52fe-4a0f-a659-e75b1ba3cd54
+
+	column ID_ELEM_PEP
+		dataType: string
+		lineageTag: 85bfea5d-81f1-4428-a2f6-e617ec00cb66
+		summarizeBy: none
+		sourceColumn: ID_ELEM_PEP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_CRIACAO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 140a32ae-d816-48d8-a2ba-6afb4a2c7c74
+		summarizeBy: none
+		sourceColumn: DT_CRIACAO
+
+		variation Variation
+			isDefault
+			relationship: ca01394c-6ee6-4580-bd8c-692b4a26aae6
+			defaultHierarchy: LocalDateTable_1a2b279a-511e-4cad-981f-da1e87cc8d13.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DT_ULT_MODIFICACAO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 204a6c1c-649d-4f90-a53b-61b78781c5fc
+		summarizeBy: none
+		sourceColumn: DT_ULT_MODIFICACAO
+
+		variation Variation
+			isDefault
+			relationship: c3084a7b-6fb8-4696-a362-e55e2701f88d
+			defaultHierarchy: LocalDateTable_270a0606-cd20-4baa-9c42-52cd8d50ef6d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MOEDA
+		dataType: string
+		lineageTag: 3d333dff-709b-4770-80fc-977c24bd5daf
+		summarizeBy: none
+		sourceColumn: MOEDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column VL_ORCADO_WTGES
+		dataType: double
+		lineageTag: 1f7524c2-49b3-44f7-b9f5-1d0dc9f49953
+		summarizeBy: sum
+		sourceColumn: VL_ORCADO_WTGES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VL_ORCADO_WTGEV
+		dataType: double
+		lineageTag: 19ea4de2-5472-4f80-a0a3-48525d71ceae
+		summarizeBy: sum
+		sourceColumn: VL_ORCADO_WTGEV
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column objnr
+		dataType: string
+		lineageTag: f6684631-84ea-46ad-a5d4-e1c5c95ed410
+		summarizeBy: none
+		sourceColumn: objnr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_orcado = m
+		mode: import
+		source =
+				let
+				    Fonte = Odbc.Query("driver={HDBODBC};servernode=49fe4043-e21f-41df-87e1-7d3311e88a42.hana.prod-br10.hanacloud.ondemand.com:443;dsn=INBOUND DATASPHEARE", "  -- Orçamento de PEP --#(lf)   select #(lf)    ltrim(""pspnr"", 0) id_elem_pep,#(lf)    ""objnr"",#(lf)    to_date(""erdat"", 'YYYYMMDD') dt_criacao,#(lf)    to_date(ltrim(""aedat"",0), 'YYYYMMDD') dt_ult_modificacao,#(lf)    ""twaer"" moeda,#(lf)    ORC.""wtges"" vl_orcado_wtges,#(lf)    ORC.""wtgev"" vl_orcado_wtgev#(lf)from INBOUND.GV_LT_ZPS_DDL_ELEM_PEP ORC")
+				in
+				    Fonte
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

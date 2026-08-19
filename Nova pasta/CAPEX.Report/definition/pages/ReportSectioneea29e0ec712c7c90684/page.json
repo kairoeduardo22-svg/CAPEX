@@ -1,0 +1,190 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSectioneea29e0ec712c7c90684",
+  "displayName": "3 | Análise de Suplem. de Verbas",
+  "displayOption": "FitToPage",
+  "height": 768,
+  "width": 1360,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterf26a890ae3117237f568",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BD_MOV_CAPEX"
+              }
+            },
+            "Property": "ITEM_CAPEX_ORIGEM"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "b",
+              "Entity": "BD_MOV_CAPEX",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "b"
+                            }
+                          },
+                          "Property": "ITEM_CAPEX_ORIGEM"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "Filtercae05f0ed6254ae0a3b1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "BD_UNIDADE"
+              }
+            },
+            "Property": "UNIDADE"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "b",
+              "Entity": "BD_UNIDADE",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "b"
+                            }
+                          },
+                          "Property": "UNIDADE"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "Pod1",
+    "type": "Default",
+    "parameters": [],
+    "acceptsFilterContext": "None"
+  },
+  "objects": {
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "216L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "type": "Tooltip",
+  "visualInteractions": [
+    {
+      "source": "6d593291b63b7ade4ebd",
+      "target": "cc222ccfc1caf2d793b1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6d593291b63b7ade4ebd",
+      "target": "2e552a6510db6a8bb39f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "cc222ccfc1caf2d793b1",
+      "target": "518a56d5767a061530c4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6d593291b63b7ade4ebd",
+      "target": "518a56d5767a061530c4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "518a56d5767a061530c4",
+      "target": "6d593291b63b7ade4ebd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "518a56d5767a061530c4",
+      "target": "2e552a6510db6a8bb39f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "518a56d5767a061530c4",
+      "target": "cc222ccfc1caf2d793b1",
+      "type": "NoFilter"
+    }
+  ]
+}

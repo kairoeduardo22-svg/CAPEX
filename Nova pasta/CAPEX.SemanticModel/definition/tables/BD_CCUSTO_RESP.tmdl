@@ -1,0 +1,68 @@
+table BD_CCUSTO_RESP
+	lineageTag: b92a39a4-5178-40c8-b612-9269c173de11
+
+	column COD_CCUSTO
+		dataType: int64
+		formatString: 0
+		lineageTag: e2816530-7b31-4b3c-ad9a-ccf98d444b77
+		summarizeBy: none
+		sourceColumn: COD_CCUSTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GERENTE
+		dataType: string
+		lineageTag: 9046b036-d6d0-4ef4-ace4-1c9d879b13ae
+		summarizeBy: none
+		sourceColumn: GERENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_MANUT
+		dataType: string
+		lineageTag: d2bc19c1-de9e-46d7-b99a-a381a863d413
+		summarizeBy: none
+		sourceColumn: GP_MANUT
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_CCUSTO_SAP
+		dataType: string
+		lineageTag: d0734242-7458-4060-b37c-0c81d5186fee
+		summarizeBy: none
+		sourceColumn: COD_CCUSTO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_CCUSTO_SAP
+		dataType: string
+		lineageTag: 299560ef-e47d-4a16-a3ca-b80e9b12eac0
+		summarizeBy: none
+		sourceColumn: DESC_CCUSTO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCAT_CCUSTO_SAP
+		dataType: string
+		lineageTag: 99788d5c-70ab-4e89-8cf0-dad3a6f362f8
+		summarizeBy: none
+		sourceColumn: CONCAT_CCUSTO_SAP
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_CCUSTO_RESP = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://valedotijuco-my.sharepoint.com/personal/relatorios_agricola_cmaa_ind_br/Documents/Drive%20Custos%20Agr%C3%ADcolas/Custos%20e%20Or%C3%A7amentos/9999%20-%20Power%20BI%20(Farlen)/BD_PARAMETROS/BD_PARAMETROS.xlsx"), null, true),
+				    BD_CCUSTO_Table = Fonte{[Item="BD_CCUSTO",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(BD_CCUSTO_Table,{{"COD_CCUSTO", Int64.Type}, {"DESC_CCUSTO", type text}, {"CONCAT_CCUSTO", type text}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each [COD_CCUSTO] >= 2000 and [COD_CCUSTO] <= 2999),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Linhas Filtradas",{"DESC_CCUSTO", "CONCAT_CCUSTO", "GP_CCUSTO", "OPEX_USO", "TP_PROP", "GP_PROCESSO", "CALC_KM_HS", "GP_MAN_CCUSTO"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

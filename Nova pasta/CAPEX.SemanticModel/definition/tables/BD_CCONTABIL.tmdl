@@ -1,0 +1,122 @@
+table BD_CCONTABIL
+	lineageTag: 99087598-88b1-4ac8-99bd-f79267b76ea5
+
+	column COD_CCONTABIL
+		dataType: int64
+		formatString: 0
+		lineageTag: 359d330f-03a9-4b36-8f51-4c182748a1f8
+		summarizeBy: sum
+		sourceColumn: COD_CCONTABIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_CCONTABIL
+		dataType: string
+		lineageTag: 2a7ca497-6091-43b1-a72f-762bbde2ec15
+		summarizeBy: none
+		sourceColumn: DESC_CCONTABIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_CCONTABIL
+		dataType: string
+		lineageTag: 67a84101-340b-40b0-8aea-18a9de31437b
+		summarizeBy: none
+		sourceColumn: GP_CCONTABIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCAT_CCONTABIL
+		dataType: string
+		lineageTag: 3843abde-32b1-4ed6-87b3-4165538fd6a8
+		summarizeBy: none
+		sourceColumn: CONCAT_CCONTABIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_CCONTABIL_CRM
+		dataType: string
+		lineageTag: 176b20c8-c948-4b9e-a2f1-083ea2164fa9
+		summarizeBy: none
+		sourceColumn: GP_CCONTABIL_CRM
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_CCONTABIL_CRM_RAT
+		dataType: string
+		lineageTag: f02f5272-5f97-4737-aca1-3d16d6de75da
+		summarizeBy: none
+		sourceColumn: GP_CCONTABIL_CRM_RAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column USO_OPEX
+		dataType: string
+		lineageTag: 9b848544-ddf3-4426-9b96-09b25da4fc2e
+		summarizeBy: none
+		sourceColumn: USO_OPEX
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_CCONTABIL_RATEIO
+		dataType: string
+		lineageTag: 35bdeb16-0c6e-499b-8e68-2123c39649ad
+		summarizeBy: none
+		sourceColumn: GP_CCONTABIL_RATEIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column AJUSTE_COD_CC_CRM
+		dataType: string
+		lineageTag: 957cbf4e-1b28-4582-91ab-c101a59b8eb8
+		summarizeBy: none
+		sourceColumn: AJUSTE_COD_CC_CRM
+
+		annotation SummarizationSetBy = Automatic
+
+	column AJUSTE_DESC_CC_CRM
+		dataType: string
+		lineageTag: 56fbd467-cc38-47a7-b676-8aadeb0704f6
+		summarizeBy: none
+		sourceColumn: AJUSTE_DESC_CC_CRM
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_CCONTABIL2
+		dataType: string
+		lineageTag: 41880a3c-0dec-41dd-bfa9-a446371adf41
+		summarizeBy: none
+		sourceColumn: GP_CCONTABIL2
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_CCONTABIL_HC
+		dataType: string
+		lineageTag: a59793c4-894b-4d9a-b6be-15b882465a47
+		summarizeBy: none
+		sourceColumn: GP_CCONTABIL_HC
+
+		annotation SummarizationSetBy = Automatic
+
+	column GP_CCONTABIL3
+		dataType: string
+		lineageTag: ca3b4ea0-6c72-47c7-86d5-66b3cb784e8e
+		summarizeBy: none
+		sourceColumn: GP_CCONTABIL3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_CCONTABIL-b1013d83-0648-4a45-bd51-1c0f040cae5a = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://valedotijuco-my.sharepoint.com/personal/relatorios_agricola_cmaa_ind_br/Documents/Drive%20Custos%20Agr%C3%ADcolas/Custos%20e%20Or%C3%A7amentos/9999%20-%20Power%20BI%20(Farlen)/BD_PARAMETROS/BD_PARAMETROS.xlsx"), null, true),
+				    BD_CCONTABIL_Table = Fonte{[Item="BD_CCONTABIL",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(BD_CCONTABIL_Table,{{"COD_CCONTABIL", Int64.Type}, {"DESC_CCONTABIL", type text}, {"GP_CCONTABIL", type text}, {"CONCAT_CCONTABIL", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

@@ -1,0 +1,67 @@
+table CMAA_VW_CADASTRO_ITENS
+	excludeFromModelRefresh
+	lineageTag: 702c09f3-f9af-4a03-92dc-92f8bd4aa17b
+
+	column ID_ITEM
+		dataType: string
+		lineageTag: 9f4384d1-baf6-41c3-8342-794b61d17586
+		summarizeBy: none
+		sourceColumn: ID_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column DESC_ITEM
+		dataType: string
+		lineageTag: 3d508f60-f1c1-42f9-8400-ba7ba611a6aa
+		summarizeBy: none
+		sourceColumn: DESC_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column UDM
+		dataType: string
+		lineageTag: cfec9e22-9690-4980-88c9-ed18bfd3ab7f
+		summarizeBy: none
+		sourceColumn: UDM
+
+		annotation SummarizationSetBy = Automatic
+
+	column STATUS_ITEM
+		dataType: string
+		lineageTag: 75a82583-7e31-4425-9b96-19a02272662b
+		summarizeBy: none
+		sourceColumn: STATUS_ITEM
+
+		annotation SummarizationSetBy = Automatic
+
+	column DT_ALTERACAO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8fedc167-bbba-457f-99d9-7ee85b48f655
+		summarizeBy: none
+		sourceColumn: DT_ALTERACAO
+
+		variation Variation
+			isDefault
+			relationship: a2648c78-a09e-4a19-8436-d962e3bb158a
+			defaultHierarchy: LocalDateTable_5addda7d-0c6e-4655-8041-1ecfeb8d75aa.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition CMAA_VW_CADASTRO_ITENS-72a70fa9-a22f-469a-b822-777477e02569 = m
+		mode: import
+		source =
+				let
+				    Fonte = Oracle.Database("pbip", [HierarchicalNavigation=true, Query="SELECT#(lf)  IT.id_item,#(lf)  un.desc_item,#(lf)  IT.status_item,#(lf)  UN.udm,#(lf)  MAX(TO_DATE(IT.dt_alteracao, 'dd/mm/yyyy')) AS dt_alteracao#(lf)FROM (SELECT#(lf)  IT.id_item,#(lf)  IT.status_item,#(lf)  MAX(TO_DATE(IT.dt_alteracao, 'dd/mm/yyyy')) AS dt_alteracao#(lf)#(lf)FROM PBI.CMAA_VW_CADASTRO_ITENS IT#(lf)#(lf)WHERE IT.status_item = 'ATIVO'#(lf)--AND IT.id_item = '001248'#(lf)#(lf)GROUP BY IT.id_item,#(lf)         IT.status_item) IT#(lf)INNER JOIN PBI.CMAA_VW_CADASTRO_ITENS UN ON #(lf)IT.id_item = UN.id_item#(lf)AND TO_DATE(UN.dt_alteracao, 'dd/mm/yyyy') = IT.dt_alteracao#(lf)#(lf)WHERE IT.status_item = 'ATIVO'#(lf)--AND IT.id_item = '001248'#(lf)GROUP BY IT.id_item,#(lf)        un.desc_item,#(lf)        UN.udm,#(lf)         IT.status_item         "]),
+				    #"Linhas Classificadas" = Table.Sort(Fonte,{{"DT_ALTERACAO", Order.Descending}}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Linhas Classificadas", {"ID_ITEM"}),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Duplicatas Removidas",{{"DT_ALTERACAO", type date}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Exception
+
+	annotation PBI_NavigationStepName = Navegação
+

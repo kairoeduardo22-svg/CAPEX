@@ -1,0 +1,63 @@
+table BD_CALENDAR
+	lineageTag: 8a67e5b7-7972-4e7f-8822-45fdfbdab632
+
+	column Date
+		formatString: Short Date
+		lineageTag: c0a9893d-7f7d-4f13-a41b-454cff92deeb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 9d74b6ce-c73c-4659-84d4-b0e8d8dc1139
+			defaultHierarchy: LocalDateTable_10febac7-7bee-49f6-8c8a-177e4da17720.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO = MONTH(BD_CALENDAR[Date])&"/"&YEAR(BD_CALENDAR[Date])
+		lineageTag: 214d21f6-e3a3-47e2-9dd3-b7148ba1af61
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SAFRA = LOOKUPVALUE(BD_CALEND_SAFRA[SAFRA],BD_CALEND_SAFRA[PERIODO],BD_CALENDAR[PERIODO])
+		lineageTag: 10c3fe65-773b-40ff-baeb-778d53286ab2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES_PROPHIX = LOOKUPVALUE(BD_CALEND_SAFRA[MES_PROPHIX],BD_CALEND_SAFRA[PERIODO],BD_CALENDAR[PERIODO])
+		lineageTag: d61081b9-ed89-47a0-a6b0-4f72089e2b3f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_SAFRA = LEFT(BD_CALENDAR[MES_PROPHIX],4)
+		dataType: int64
+		formatString: 0
+		lineageTag: bc2c6d5e-e9a8-48da-9bad-19ac1c1f77ae
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO_ATUAL = MONTH(NOW())&"/"&YEAR(NOW())
+		lineageTag: 50ec6b1d-21a3-402b-8d24-ba37358a96ef
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_SAFRA_ATUAL = LEFT(LOOKUPVALUE(BD_CALEND_SAFRA[MES_PROPHIX],BD_CALEND_SAFRA[PERIODO],BD_CALENDAR[PERIODO_ATUAL]),4)
+		dataType: int64
+		formatString: 0
+		lineageTag: 27816f37-c638-4510-96b9-fb6eb24e4ac7
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_CALENDAR-d631e1cf-be77-4ed7-95fb-89e2e6cb61ac = calculated
+		mode: import
+		source = CALENDAR(date(2026,04,01),NOW())
+
+	annotation PBI_Id = e27263a2bf8e4ccd9e8832e1a0e9d58c
+

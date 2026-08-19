@@ -1,0 +1,34 @@
+table BD_AUX_RELACAO
+	lineageTag: 12bcf818-9a34-4f1c-af91-d118f5c56092
+
+	column COD_REQ
+		formatString: 0
+		lineageTag: 5cac76b8-6b97-40da-9ae5-aa436c8bd6a8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: BD_RELACAO_CAPEX[COD_REQ]
+
+		annotation SummarizationSetBy = Automatic
+
+	column UNIDADE
+		lineageTag: 2e3b2172-c4db-49ad-8446-2ba16d6e58b1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: BD_RELACAO_CAPEX[UNIDADE]
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_OS
+		lineageTag: 0a06eb7e-2f8f-42d9-a424-b44a02668cad
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: BD_RELACAO_CAPEX[COD_OS]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BD_AUX_RELACAO-10336215-ef0e-495c-b3b6-efeeb28fbb2b = calculated
+		mode: import
+		source = SUMMARIZECOLUMNS(BD_RELACAO_CAPEX[UNIDADE],BD_RELACAO_CAPEX[COD_REQ],BD_RELACAO_CAPEX[COD_OS])
+
+	annotation PBI_Id = 70b7f46e767a4218868b7dcb91129d3e
+
